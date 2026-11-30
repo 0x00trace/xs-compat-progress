@@ -34,10 +34,10 @@
     <h2 class="goal-heading">End goal</h2>
     <p class="goal">The unchanged Series X|S title runs on the compatibility layer at 30 frames per second, with the output of a Series X, on the reference host, under Wine and on Windows.</p>
     <dl class="figures">
-      <div><dt>Commits on main</dt><dd>219</dd></div>
+      <div><dt>Commits on main</dt><dd>220</dd></div>
       <div><dt>Changes of the strict stop</dt><dd>48</dd></div>
       <div><dt>Reported runs of the title</dt><dd>146</dd></div>
-      <div><dt>Stages done</dt><dd>5 of 9</dd></div>
+      <div><dt>Stages done</dt><dd>5 of 10</dd></div>
     </dl>
   </div>
   <aside class="stop" aria-labelledby="stop-heading">
@@ -98,18 +98,19 @@
 <li class="stage is-done"><svg class="marker" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="10" class="fill-done"/><path d="M7.5 12.5 L10.5 15.5 L16.5 9" class="tick"/></svg><p class="stage-name">Xbox One sample: Simple Texture</p><p class="stage-state">Done</p><p class="stage-reach">120 presents in a row. Frames 1, 119 and 120 match the control.</p></li>
 <li class="stage is-done"><svg class="marker" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="10" class="fill-done"/><path d="M7.5 12.5 L10.5 15.5 L16.5 9" class="tick"/></svg><p class="stage-name">Title startup</p><p class="stage-state">Done</p><p class="stage-reach">The Series X|S title loads under Wine and reaches D3D12XboxCreateDevice.</p></li>
 <li class="stage is-done"><svg class="marker" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="10" class="fill-done"/><path d="M7.5 12.5 L10.5 15.5 L16.5 9" class="tick"/></svg><p class="stage-name">Title graphics startup</p><p class="stage-state">Done</p><p class="stage-reach">The title runs on a stand-in device to its first ExecuteCommandLists.</p></li>
-<li class="stage is-done"><svg class="marker" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="10" class="fill-done"/><path d="M7.5 12.5 L10.5 15.5 L16.5 9" class="tick"/></svg><p class="stage-name">First frame on desktop D3D12</p><p class="stage-state">Done</p><p class="stage-reach">The title&#x27;s command lists run on desktop D3D12 and one frame is presented.</p></li>
-<li class="stage is-current"><svg class="marker" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="8.75" class="ring-current"/><circle cx="12" cy="12" r="4.5" class="fill-current"/></svg><p class="stage-name">Shaders</p><p class="stage-state">In progress</p><p class="stage-reach">The title&#x27;s shader code is translated or replaced, so that the draw calls of a scene run.</p></li>
-<li class="stage is-open"><svg class="marker" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="9" class="ring-open"/></svg><p class="stage-name">Storage</p><p class="stage-state">Not started</p><p class="stage-reach">DirectStorage reads with decompression and texture layouts, as the title needs them.</p></li>
-<li class="stage is-open"><svg class="marker" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="9" class="ring-open"/></svg><p class="stage-name">Audio and video</p><p class="stage-state">Not started</p><p class="stage-reach">The audio libraries that the title imports, and video playback.</p></li>
-<li class="stage is-open"><svg class="marker" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="9" class="ring-open"/></svg><p class="stage-name">Platform services</p><p class="stage-state">Not started</p><p class="stage-reach">Users, save data, network status and lifecycle notifications.</p></li>
+<li class="stage is-done"><svg class="marker" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="10" class="fill-done"/><path d="M7.5 12.5 L10.5 15.5 L16.5 9" class="tick"/></svg><p class="stage-name">First frame on desktop D3D12</p><p class="stage-state">Done</p><p class="stage-reach">The title&#x27;s command lists run on desktop D3D12. Gate 1, the first screen, is met.</p></li>
+<li class="stage is-current"><svg class="marker" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="8.75" class="ring-current"/><circle cx="12" cy="12" r="4.5" class="fill-current"/></svg><p class="stage-name">Shaders and the world (gate 2)</p><p class="stage-state">In progress</p><p class="stage-reach">A strict run reaches the world: the draw calls and textures before it run.</p></li>
+<li class="stage is-open"><svg class="marker" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="9" class="ring-open"/></svg><p class="stage-name">Correct frames (gate 3)</p><p class="stage-state">Not started</p><p class="stage-reach">The host draws the world&#x27;s frames as the CPU interpreter draws them.</p></li>
+<li class="stage is-open"><svg class="marker" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="9" class="ring-open"/></svg><p class="stage-name">30 frames per second (gate 4)</p><p class="stage-state">Not started</p><p class="stage-reach">The world at 30 frames per second over 10 minutes under Wine.</p></li>
+<li class="stage is-open"><svg class="marker" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="9" class="ring-open"/></svg><p class="stage-name">Sound and a session (gate 5)</p><p class="stage-state">Not started</p><p class="stage-reach">60 minutes in the world with input, audio, video and platform services.</p></li>
+<li class="stage is-open"><svg class="marker" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="9" class="ring-open"/></svg><p class="stage-name">Windows (gate 6)</p><p class="stage-state">Not started</p><p class="stage-reach">Gates 1 to 5 hold on Windows on the same host.</p></li>
 <li class="stage is-goal"><svg class="marker" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="9" class="ring-goal"/><path d="M9 17.5 V6.5 L16.5 9.5 L9 12.5" class="flag"/></svg><p class="stage-name">The title runs at 30 frames per second</p><p class="stage-state">End goal</p><p class="stage-reach">An unchanged Series X|S title runs on the compatibility layer at 30 frames per second.</p></li>
     </ol>
     <div class="position">
       <h3>Where the work is</h3>
-      <p>The current stage is Shaders, with 5 of
-      13 parts done.</p>
-      <p>The stage of the first frame ended on 2026-11-30 with gate 1 met: a strict run with the two presses of the first screen leaves the title&#x27;s first interactive screen, shows the video after it and stops about 71 seconds after the first frame, at a draw call whose shaders have no host version. The host draws with eight pairs of the title&#x27;s shaders, written by hand from the disassembly and known by a hash of their code. The CPU path runs the title&#x27;s GPU instructions in an interpreter: the compute dispatch of each frame of a run, and in the replay of a captured frame of the world its culling shaders, mesh shaders and their pixel shaders. The interpreter implements every instruction of 87.8 % of the title&#x27;s 21,509 saved shaders. This stage translates or replaces the other shaders, so that the draw calls and dispatches of a scene run: next are the draw calls after the video, textures in the console&#x27;s formats, and the choice of the target form of a translator.</p>
+      <p>The current stage is Shaders and the world (gate 2), with 5 of
+      9 parts done.</p>
+      <p>The stage of the first frame ended on 2026-11-30 with gate 1 met: a strict run with the two presses of the first screen leaves the title&#x27;s first interactive screen, shows the video after it and stops about 71 seconds after the first frame, at a draw call whose shaders have no host version. The host draws with eight pairs of the title&#x27;s shaders, written by hand from the disassembly and known by a hash of their code. The CPU path runs the title&#x27;s GPU instructions in an interpreter: the compute dispatch of each frame of a run, and in the replay of a captured frame of the world its culling shaders, mesh shaders and their pixel shaders. The interpreter implements every instruction of 87.8 % of the title&#x27;s 21,509 saved shaders. This stage brings a strict run to the world, which is gate 2: next are the draw calls after the video, textures in the console&#x27;s formats, and runs that reach the world without the title&#x27;s own end. A translator of the title&#x27;s shaders, whose target form is not chosen yet, belongs to gate 3, correct frames.</p>
     </div>
   </div>
 </section>
@@ -121,16 +122,16 @@
   <div class="chart-text">
     <h3 id="chart-timeline-heading">Timeline</h3>
     <p>Each step of the line is a commit on main. The numbered markers are points of the work, such as the first presented frame. The table lists each point with its commit.</p>
-    <p class="provenance">Data: the commits up to <code>42f4855</code>, 30 Nov 2026.</p>
+    <p class="provenance">Data: the commits up to <code>48b794d</code>, 30 Nov 2026.</p>
   </div>
   <div class="chart-body">
     <figure>
       <div class="chart-scroll" tabindex="0" role="region"
         aria-label="Timeline, scrolls sideways on narrow screens">
-<svg xmlns="http://www.w3.org/2000/svg" class="chart-light" width="880" height="572" viewBox="0 0 880 572" role="img" aria-label="Line chart of the 219 commits on main over time, with 13 points of the work: 1. Xbox One triangle, 28 Nov 16:47 UTC; 2. title runs under Wine, 28 Nov 18:37 UTC; 3. first command lists, 28 Nov 23:35 UTC; 4. first frame presented, 29 Nov 00:06 UTC; 5. first host draw calls, 29 Nov 03:14 UTC; 6. first content: interface, 29 Nov 09:24 UTC; 7. GPU code on the CPU, 29 Nov 10:57 UTC; 8. past the first screen, 29 Nov 12:06 UTC; 9. world frames recorded, 29 Nov 15:32 UTC; 10. depth of the world, 29 Nov 17:12 UTC; 11. culling of the main view, 29 Nov 18:50 UTC; 12. video after the first screen, 30 Nov 03:58 UTC; 13. gate 1: first screen, 30 Nov 09:36 UTC" font-family="-apple-system, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" class="chart-light" width="880" height="572" viewBox="0 0 880 572" role="img" aria-label="Line chart of the 220 commits on main over time, with 13 points of the work: 1. Xbox One triangle, 28 Nov 16:47 UTC; 2. title runs under Wine, 28 Nov 18:37 UTC; 3. first command lists, 28 Nov 23:35 UTC; 4. first frame presented, 29 Nov 00:06 UTC; 5. first host draw calls, 29 Nov 03:14 UTC; 6. first content: interface, 29 Nov 09:24 UTC; 7. GPU code on the CPU, 29 Nov 10:57 UTC; 8. past the first screen, 29 Nov 12:06 UTC; 9. world frames recorded, 29 Nov 15:32 UTC; 10. depth of the world, 29 Nov 17:12 UTC; 11. culling of the main view, 29 Nov 18:50 UTC; 12. video after the first screen, 30 Nov 03:58 UTC; 13. gate 1: first screen, 30 Nov 09:36 UTC" font-family="-apple-system, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif">
 <rect x="0.5" y="0.5" width="879" height="571" rx="10" fill="#ffffff" stroke="#e3e3e3"/>
 <text x="28.0" y="36.0" font-size="16" font-weight="600" fill="#191919" text-anchor="start">Commits on main and the points of the work</text>
-<text x="28.0" y="58.0" font-size="13" font-weight="400" fill="#666666" text-anchor="start">219 commits without merges, up to 42f4855. Times are UTC. The numbers mark the points listed below.</text>
+<text x="28.0" y="58.0" font-size="13" font-weight="400" fill="#666666" text-anchor="start">220 commits without merges, up to 48b794d. Times are UTC. The numbers mark the points listed below.</text>
 <line x1="64" y1="312.0" x2="812" y2="312.0" stroke="#c2c2c2" stroke-width="1"/>
 <text x="54.0" y="316.0" font-size="12" font-weight="400" fill="#666666" text-anchor="end" style="font-variant-numeric: tabular-nums">0</text>
 <line x1="64" y1="238.7" x2="812" y2="238.7" stroke="#e7e7e7" stroke-width="1"/>
@@ -139,103 +140,105 @@
 <text x="54.0" y="169.3" font-size="12" font-weight="400" fill="#666666" text-anchor="end" style="font-variant-numeric: tabular-nums">200</text>
 <line x1="64" y1="92.0" x2="812" y2="92.0" stroke="#e7e7e7" stroke-width="1"/>
 <text x="54.0" y="96.0" font-size="12" font-weight="400" fill="#666666" text-anchor="end" style="font-variant-numeric: tabular-nums">300</text>
-<line x1="98.8" y1="312" x2="98.8" y2="317" stroke="#c2c2c2" stroke-width="1"/>
-<text x="98.8" y="332.0" font-size="12" font-weight="400" fill="#666666" text-anchor="middle" style="font-variant-numeric: tabular-nums">18:00</text>
-<text x="98.8" y="348.0" font-size="12" font-weight="400" fill="#666666" text-anchor="middle">28 Nov</text>
-<line x1="203.2" y1="312" x2="203.2" y2="317" stroke="#c2c2c2" stroke-width="1"/>
-<text x="203.2" y="332.0" font-size="12" font-weight="400" fill="#666666" text-anchor="middle" style="font-variant-numeric: tabular-nums">00:00</text>
-<text x="203.2" y="348.0" font-size="12" font-weight="400" fill="#666666" text-anchor="middle">29 Nov</text>
-<line x1="307.5" y1="312" x2="307.5" y2="317" stroke="#c2c2c2" stroke-width="1"/>
-<text x="307.5" y="332.0" font-size="12" font-weight="400" fill="#666666" text-anchor="middle" style="font-variant-numeric: tabular-nums">06:00</text>
-<line x1="411.9" y1="312" x2="411.9" y2="317" stroke="#c2c2c2" stroke-width="1"/>
-<text x="411.9" y="332.0" font-size="12" font-weight="400" fill="#666666" text-anchor="middle" style="font-variant-numeric: tabular-nums">12:00</text>
-<line x1="516.3" y1="312" x2="516.3" y2="317" stroke="#c2c2c2" stroke-width="1"/>
-<text x="516.3" y="332.0" font-size="12" font-weight="400" fill="#666666" text-anchor="middle" style="font-variant-numeric: tabular-nums">18:00</text>
-<line x1="620.7" y1="312" x2="620.7" y2="317" stroke="#c2c2c2" stroke-width="1"/>
-<text x="620.7" y="332.0" font-size="12" font-weight="400" fill="#666666" text-anchor="middle" style="font-variant-numeric: tabular-nums">00:00</text>
-<text x="620.7" y="348.0" font-size="12" font-weight="400" fill="#666666" text-anchor="middle">30 Nov</text>
-<line x1="725.0" y1="312" x2="725.0" y2="317" stroke="#c2c2c2" stroke-width="1"/>
-<text x="725.0" y="332.0" font-size="12" font-weight="400" fill="#666666" text-anchor="middle" style="font-variant-numeric: tabular-nums">06:00</text>
-<path d="M75.0 312 L75.0 311.3 77.7 310.5 78.8 309.8 90.7 309.1 91.1 308.3 93.5 307.6 98.3 306.9 98.7 306.1 99.9 305.4 101.3 304.7 106.4 303.9 107.8 303.2 109.4 302.5 109.7 301.7 115.0 301.0 115.0 300.3 115.0 299.5 115.0 298.8 115.0 298.1 116.9 297.3 116.9 296.6 116.9 295.9 116.9 295.1 121.0 294.4 123.9 293.7 123.9 292.9 130.3 292.2 130.3 291.5 130.3 290.7 130.3 290.0 156.6 289.3 156.6 288.5 156.7 287.8 156.7 287.1 156.8 286.3 156.9 285.6 156.9 284.9 157.0 284.1 157.1 283.4 157.1 282.7 157.2 281.9 157.3 281.2 170.0 280.5 170.1 279.7 170.2 279.0 170.2 278.3 170.3 277.5 170.4 276.8 170.4 276.1 176.9 275.3 180.5 274.6 180.6 273.9 180.6 273.1 182.9 272.4 187.3 271.7 190.9 270.9 195.3 270.2 195.9 269.5 198.9 268.7 199.2 268.0 204.3 267.3 204.5 266.5 204.9 265.8 207.4 265.1 208.4 264.3 208.8 263.6 213.3 262.9 215.2 262.1 219.4 261.4 221.0 260.7 227.2 259.9 229.7 259.2 230.2 258.5 231.6 257.7 232.5 257.0 234.8 256.3 234.9 255.5 235.0 254.8 235.0 254.1 236.1 253.3 236.1 252.6 236.1 251.9 236.1 251.1 236.1 250.4 236.1 249.7 236.1 248.9 236.1 248.2 236.2 247.5 236.9 246.7 236.9 246.0 236.9 245.3 236.9 244.5 236.9 243.8 236.9 243.1 236.9 242.3 244.6 241.6 245.7 240.9 246.2 240.1 247.0 239.4 249.5 238.7 251.3 237.9 255.2 237.2 255.2 236.5 259.6 235.7 266.6 235.0 276.1 234.3 276.2 233.5 276.6 232.8 276.6 232.1 277.0 231.3 277.3 230.6 278.6 229.9 280.1 229.1 280.7 228.4 284.3 227.7 288.8 226.9 289.0 226.2 289.2 225.5 292.4 224.7 292.6 224.0 294.4 223.3 294.7 222.5 297.1 221.8 297.4 221.1 297.8 220.3 300.4 219.6 300.4 218.9 301.0 218.1 301.3 217.4 301.3 216.7 301.8 215.9 303.4 215.2 308.0 214.5 309.3 213.7 311.8 213.0 312.1 212.3 366.1 211.5 366.3 210.8 366.5 210.1 366.7 209.3 369.5 208.6 369.7 207.9 387.2 207.1 389.9 206.4 393.7 205.7 394.3 204.9 395.9 204.2 399.8 203.5 402.4 202.7 413.7 202.0 416.6 201.3 417.6 200.5 427.1 199.8 430.7 199.1 436.2 198.3 442.9 197.6 445.3 196.9 455.8 196.1 458.9 195.4 461.6 194.7 462.7 193.9 465.8 193.2 473.5 192.5 478.7 191.7 481.1 191.0 482.7 190.3 483.5 189.5 483.9 188.8 485.5 188.1 486.9 187.3 501.6 186.6 502.6 185.9 502.9 185.1 507.1 184.4 507.4 183.7 509.3 182.9 510.6 182.2 511.0 181.5 514.7 180.7 516.8 180.0 519.7 179.3 524.2 178.5 526.0 177.8 527.7 177.1 530.3 176.3 531.0 175.6 531.5 174.9 532.3 174.1 540.1 173.4 546.9 172.7 556.8 171.9 561.2 171.2 567.6 170.5 568.4 169.7 569.0 169.0 569.6 168.3 585.3 167.5 586.0 166.8 586.3 166.1 589.2 165.3 592.4 164.6 594.4 163.9 595.5 163.1 598.6 162.4 609.9 161.7 616.9 160.9 618.1 160.2 620.0 159.5 620.4 158.7 654.9 158.0 689.8 157.3 704.7 156.5 729.1 155.8 755.8 155.1 763.9 154.3 766.5 153.6 787.9 152.9 793.1 152.1 811.9 151.4 811.9 151.4 L811.9 312 Z" fill="#257de0" fill-opacity="0.1"/>
-<path d="M75.0 311.3 77.7 310.5 78.8 309.8 90.7 309.1 91.1 308.3 93.5 307.6 98.3 306.9 98.7 306.1 99.9 305.4 101.3 304.7 106.4 303.9 107.8 303.2 109.4 302.5 109.7 301.7 115.0 301.0 115.0 300.3 115.0 299.5 115.0 298.8 115.0 298.1 116.9 297.3 116.9 296.6 116.9 295.9 116.9 295.1 121.0 294.4 123.9 293.7 123.9 292.9 130.3 292.2 130.3 291.5 130.3 290.7 130.3 290.0 156.6 289.3 156.6 288.5 156.7 287.8 156.7 287.1 156.8 286.3 156.9 285.6 156.9 284.9 157.0 284.1 157.1 283.4 157.1 282.7 157.2 281.9 157.3 281.2 170.0 280.5 170.1 279.7 170.2 279.0 170.2 278.3 170.3 277.5 170.4 276.8 170.4 276.1 176.9 275.3 180.5 274.6 180.6 273.9 180.6 273.1 182.9 272.4 187.3 271.7 190.9 270.9 195.3 270.2 195.9 269.5 198.9 268.7 199.2 268.0 204.3 267.3 204.5 266.5 204.9 265.8 207.4 265.1 208.4 264.3 208.8 263.6 213.3 262.9 215.2 262.1 219.4 261.4 221.0 260.7 227.2 259.9 229.7 259.2 230.2 258.5 231.6 257.7 232.5 257.0 234.8 256.3 234.9 255.5 235.0 254.8 235.0 254.1 236.1 253.3 236.1 252.6 236.1 251.9 236.1 251.1 236.1 250.4 236.1 249.7 236.1 248.9 236.1 248.2 236.2 247.5 236.9 246.7 236.9 246.0 236.9 245.3 236.9 244.5 236.9 243.8 236.9 243.1 236.9 242.3 244.6 241.6 245.7 240.9 246.2 240.1 247.0 239.4 249.5 238.7 251.3 237.9 255.2 237.2 255.2 236.5 259.6 235.7 266.6 235.0 276.1 234.3 276.2 233.5 276.6 232.8 276.6 232.1 277.0 231.3 277.3 230.6 278.6 229.9 280.1 229.1 280.7 228.4 284.3 227.7 288.8 226.9 289.0 226.2 289.2 225.5 292.4 224.7 292.6 224.0 294.4 223.3 294.7 222.5 297.1 221.8 297.4 221.1 297.8 220.3 300.4 219.6 300.4 218.9 301.0 218.1 301.3 217.4 301.3 216.7 301.8 215.9 303.4 215.2 308.0 214.5 309.3 213.7 311.8 213.0 312.1 212.3 366.1 211.5 366.3 210.8 366.5 210.1 366.7 209.3 369.5 208.6 369.7 207.9 387.2 207.1 389.9 206.4 393.7 205.7 394.3 204.9 395.9 204.2 399.8 203.5 402.4 202.7 413.7 202.0 416.6 201.3 417.6 200.5 427.1 199.8 430.7 199.1 436.2 198.3 442.9 197.6 445.3 196.9 455.8 196.1 458.9 195.4 461.6 194.7 462.7 193.9 465.8 193.2 473.5 192.5 478.7 191.7 481.1 191.0 482.7 190.3 483.5 189.5 483.9 188.8 485.5 188.1 486.9 187.3 501.6 186.6 502.6 185.9 502.9 185.1 507.1 184.4 507.4 183.7 509.3 182.9 510.6 182.2 511.0 181.5 514.7 180.7 516.8 180.0 519.7 179.3 524.2 178.5 526.0 177.8 527.7 177.1 530.3 176.3 531.0 175.6 531.5 174.9 532.3 174.1 540.1 173.4 546.9 172.7 556.8 171.9 561.2 171.2 567.6 170.5 568.4 169.7 569.0 169.0 569.6 168.3 585.3 167.5 586.0 166.8 586.3 166.1 589.2 165.3 592.4 164.6 594.4 163.9 595.5 163.1 598.6 162.4 609.9 161.7 616.9 160.9 618.1 160.2 620.0 159.5 620.4 158.7 654.9 158.0 689.8 157.3 704.7 156.5 729.1 155.8 755.8 155.1 763.9 154.3 766.5 153.6 787.9 152.9 793.1 152.1 811.9 151.4 811.9 151.4" fill="none" stroke="#257de0" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
-<text x="819.9" y="155.4" font-size="12" font-weight="600" fill="#191919" text-anchor="start" style="font-variant-numeric: tabular-nums">219</text>
+<line x1="98.0" y1="312" x2="98.0" y2="317" stroke="#c2c2c2" stroke-width="1"/>
+<text x="98.0" y="332.0" font-size="12" font-weight="400" fill="#666666" text-anchor="middle" style="font-variant-numeric: tabular-nums">18:00</text>
+<text x="98.0" y="348.0" font-size="12" font-weight="400" fill="#666666" text-anchor="middle">28 Nov</text>
+<line x1="200.0" y1="312" x2="200.0" y2="317" stroke="#c2c2c2" stroke-width="1"/>
+<text x="200.0" y="332.0" font-size="12" font-weight="400" fill="#666666" text-anchor="middle" style="font-variant-numeric: tabular-nums">00:00</text>
+<text x="200.0" y="348.0" font-size="12" font-weight="400" fill="#666666" text-anchor="middle">29 Nov</text>
+<line x1="302.0" y1="312" x2="302.0" y2="317" stroke="#c2c2c2" stroke-width="1"/>
+<text x="302.0" y="332.0" font-size="12" font-weight="400" fill="#666666" text-anchor="middle" style="font-variant-numeric: tabular-nums">06:00</text>
+<line x1="404.0" y1="312" x2="404.0" y2="317" stroke="#c2c2c2" stroke-width="1"/>
+<text x="404.0" y="332.0" font-size="12" font-weight="400" fill="#666666" text-anchor="middle" style="font-variant-numeric: tabular-nums">12:00</text>
+<line x1="506.0" y1="312" x2="506.0" y2="317" stroke="#c2c2c2" stroke-width="1"/>
+<text x="506.0" y="332.0" font-size="12" font-weight="400" fill="#666666" text-anchor="middle" style="font-variant-numeric: tabular-nums">18:00</text>
+<line x1="608.0" y1="312" x2="608.0" y2="317" stroke="#c2c2c2" stroke-width="1"/>
+<text x="608.0" y="332.0" font-size="12" font-weight="400" fill="#666666" text-anchor="middle" style="font-variant-numeric: tabular-nums">00:00</text>
+<text x="608.0" y="348.0" font-size="12" font-weight="400" fill="#666666" text-anchor="middle">30 Nov</text>
+<line x1="710.0" y1="312" x2="710.0" y2="317" stroke="#c2c2c2" stroke-width="1"/>
+<text x="710.0" y="332.0" font-size="12" font-weight="400" fill="#666666" text-anchor="middle" style="font-variant-numeric: tabular-nums">06:00</text>
+<line x1="812.0" y1="312" x2="812.0" y2="317" stroke="#c2c2c2" stroke-width="1"/>
+<text x="812.0" y="332.0" font-size="12" font-weight="400" fill="#666666" text-anchor="middle" style="font-variant-numeric: tabular-nums">12:00</text>
+<path d="M74.8 312 L74.8 311.3 77.4 310.5 78.4 309.8 90.1 309.1 90.5 308.3 92.8 307.6 97.6 306.9 97.9 306.1 99.0 305.4 100.5 304.7 105.4 303.9 106.8 303.2 108.3 302.5 108.7 301.7 113.8 301.0 113.8 300.3 113.8 299.5 113.8 298.8 113.8 298.1 115.7 297.3 115.7 296.6 115.7 295.9 115.7 295.1 119.7 294.4 122.6 293.7 122.6 292.9 128.8 292.2 128.8 291.5 128.8 290.7 128.8 290.0 154.5 289.3 154.5 288.5 154.6 287.8 154.6 287.1 154.7 286.3 154.8 285.6 154.8 284.9 154.9 284.1 154.9 283.4 155.0 282.7 155.1 281.9 155.1 281.2 167.6 280.5 167.7 279.7 167.8 279.0 167.8 278.3 167.9 277.5 168.0 276.8 168.0 276.1 174.3 275.3 177.9 274.6 177.9 273.9 178.0 273.1 180.2 272.4 184.5 271.7 188.0 270.9 192.3 270.2 192.9 269.5 195.8 268.7 196.2 268.0 201.1 267.3 201.3 266.5 201.7 265.8 204.2 265.1 205.1 264.3 205.5 263.6 209.9 262.9 211.8 262.1 215.9 261.4 217.4 260.7 223.5 259.9 226.0 259.2 226.5 258.5 227.7 257.7 228.7 257.0 230.9 256.3 231.0 255.5 231.1 254.8 231.1 254.1 232.2 253.3 232.2 252.6 232.2 251.9 232.2 251.1 232.2 250.4 232.2 249.7 232.2 248.9 232.2 248.2 232.3 247.5 232.9 246.7 232.9 246.0 232.9 245.3 232.9 244.5 232.9 243.8 232.9 243.1 232.9 242.3 240.5 241.6 241.6 240.9 242.1 240.1 242.8 239.4 245.3 238.7 247.0 237.9 250.8 237.2 250.9 236.5 255.2 235.7 262.0 235.0 271.3 234.3 271.4 233.5 271.7 232.8 271.7 232.1 272.2 231.3 272.5 230.6 273.7 229.9 275.2 229.1 275.7 228.4 279.3 227.7 283.7 226.9 283.9 226.2 284.1 225.5 287.2 224.7 287.4 224.0 289.2 223.3 289.5 222.5 291.8 221.8 292.1 221.1 292.5 220.3 295.0 219.6 295.1 218.9 295.6 218.1 295.9 217.4 295.9 216.7 296.4 215.9 298.0 215.2 302.5 214.5 303.7 213.7 306.1 213.0 306.4 212.3 359.2 211.5 359.4 210.8 359.6 210.1 359.8 209.3 362.6 208.6 362.8 207.9 379.9 207.1 382.5 206.4 386.3 205.7 386.8 204.9 388.4 204.2 392.2 203.5 394.7 202.7 405.8 202.0 408.6 201.3 409.6 200.5 418.8 199.8 422.4 199.1 427.7 198.3 434.3 197.6 436.7 196.9 446.9 196.1 449.9 195.4 452.6 194.7 453.6 193.9 456.7 193.2 464.2 192.5 469.2 191.7 471.7 191.0 473.2 190.3 474.0 189.5 474.3 188.8 476.0 188.1 477.2 187.3 491.7 186.6 492.6 185.9 492.9 185.1 497.0 184.4 497.3 183.7 499.2 182.9 500.5 182.2 500.8 181.5 504.4 180.7 506.5 180.0 509.3 179.3 513.7 178.5 515.5 177.8 517.2 177.1 519.7 176.3 520.4 175.6 520.9 174.9 521.6 174.1 529.3 173.4 536.0 172.7 545.6 171.9 549.9 171.2 556.2 170.5 556.9 169.7 557.5 169.0 558.1 168.3 573.5 167.5 574.2 166.8 574.4 166.1 577.3 165.3 580.4 164.6 582.3 163.9 583.5 163.1 586.5 162.4 597.5 161.7 604.3 160.9 605.5 160.2 607.4 159.5 607.8 158.7 641.4 158.0 675.6 157.3 690.1 156.5 714.0 155.8 740.1 155.1 748.0 154.3 750.5 153.6 771.4 152.9 776.5 152.1 794.9 151.4 795.3 150.7 795.3 150.7 L795.3 312 Z" fill="#257de0" fill-opacity="0.1"/>
+<path d="M74.8 311.3 77.4 310.5 78.4 309.8 90.1 309.1 90.5 308.3 92.8 307.6 97.6 306.9 97.9 306.1 99.0 305.4 100.5 304.7 105.4 303.9 106.8 303.2 108.3 302.5 108.7 301.7 113.8 301.0 113.8 300.3 113.8 299.5 113.8 298.8 113.8 298.1 115.7 297.3 115.7 296.6 115.7 295.9 115.7 295.1 119.7 294.4 122.6 293.7 122.6 292.9 128.8 292.2 128.8 291.5 128.8 290.7 128.8 290.0 154.5 289.3 154.5 288.5 154.6 287.8 154.6 287.1 154.7 286.3 154.8 285.6 154.8 284.9 154.9 284.1 154.9 283.4 155.0 282.7 155.1 281.9 155.1 281.2 167.6 280.5 167.7 279.7 167.8 279.0 167.8 278.3 167.9 277.5 168.0 276.8 168.0 276.1 174.3 275.3 177.9 274.6 177.9 273.9 178.0 273.1 180.2 272.4 184.5 271.7 188.0 270.9 192.3 270.2 192.9 269.5 195.8 268.7 196.2 268.0 201.1 267.3 201.3 266.5 201.7 265.8 204.2 265.1 205.1 264.3 205.5 263.6 209.9 262.9 211.8 262.1 215.9 261.4 217.4 260.7 223.5 259.9 226.0 259.2 226.5 258.5 227.7 257.7 228.7 257.0 230.9 256.3 231.0 255.5 231.1 254.8 231.1 254.1 232.2 253.3 232.2 252.6 232.2 251.9 232.2 251.1 232.2 250.4 232.2 249.7 232.2 248.9 232.2 248.2 232.3 247.5 232.9 246.7 232.9 246.0 232.9 245.3 232.9 244.5 232.9 243.8 232.9 243.1 232.9 242.3 240.5 241.6 241.6 240.9 242.1 240.1 242.8 239.4 245.3 238.7 247.0 237.9 250.8 237.2 250.9 236.5 255.2 235.7 262.0 235.0 271.3 234.3 271.4 233.5 271.7 232.8 271.7 232.1 272.2 231.3 272.5 230.6 273.7 229.9 275.2 229.1 275.7 228.4 279.3 227.7 283.7 226.9 283.9 226.2 284.1 225.5 287.2 224.7 287.4 224.0 289.2 223.3 289.5 222.5 291.8 221.8 292.1 221.1 292.5 220.3 295.0 219.6 295.1 218.9 295.6 218.1 295.9 217.4 295.9 216.7 296.4 215.9 298.0 215.2 302.5 214.5 303.7 213.7 306.1 213.0 306.4 212.3 359.2 211.5 359.4 210.8 359.6 210.1 359.8 209.3 362.6 208.6 362.8 207.9 379.9 207.1 382.5 206.4 386.3 205.7 386.8 204.9 388.4 204.2 392.2 203.5 394.7 202.7 405.8 202.0 408.6 201.3 409.6 200.5 418.8 199.8 422.4 199.1 427.7 198.3 434.3 197.6 436.7 196.9 446.9 196.1 449.9 195.4 452.6 194.7 453.6 193.9 456.7 193.2 464.2 192.5 469.2 191.7 471.7 191.0 473.2 190.3 474.0 189.5 474.3 188.8 476.0 188.1 477.2 187.3 491.7 186.6 492.6 185.9 492.9 185.1 497.0 184.4 497.3 183.7 499.2 182.9 500.5 182.2 500.8 181.5 504.4 180.7 506.5 180.0 509.3 179.3 513.7 178.5 515.5 177.8 517.2 177.1 519.7 176.3 520.4 175.6 520.9 174.9 521.6 174.1 529.3 173.4 536.0 172.7 545.6 171.9 549.9 171.2 556.2 170.5 556.9 169.7 557.5 169.0 558.1 168.3 573.5 167.5 574.2 166.8 574.4 166.1 577.3 165.3 580.4 164.6 582.3 163.9 583.5 163.1 586.5 162.4 597.5 161.7 604.3 160.9 605.5 160.2 607.4 159.5 607.8 158.7 641.4 158.0 675.6 157.3 690.1 156.5 714.0 155.8 740.1 155.1 748.0 154.3 750.5 153.6 771.4 152.9 776.5 152.1 794.9 151.4 795.3 150.7 795.3 150.7" fill="none" stroke="#257de0" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="803.3" y="154.7" font-size="12" font-weight="600" fill="#191919" text-anchor="start" style="font-variant-numeric: tabular-nums">220</text>
 <g>
 <title>1. Xbox One triangle: 28 Nov 16:47, 8f13362, commit 2</title>
-<line x1="77.7" y1="310.5" x2="77.7" y2="284.5" stroke="#8a8a8a" stroke-width="1"/>
-<circle cx="77.7" cy="310.5" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
-<circle cx="77.7" cy="284.5" r="9" fill="#191919" stroke="#ffffff" stroke-width="2"/><text x="77.7" y="288.5" font-size="11" font-weight="700" fill="#ffffff" text-anchor="middle">1</text>
+<line x1="77.4" y1="310.5" x2="77.4" y2="284.5" stroke="#8a8a8a" stroke-width="1"/>
+<circle cx="77.4" cy="310.5" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="77.4" cy="284.5" r="9" fill="#191919" stroke="#ffffff" stroke-width="2"/><text x="77.4" y="288.5" font-size="11" font-weight="700" fill="#ffffff" text-anchor="middle">1</text>
 </g>
 <g>
 <title>2. title runs under Wine: 28 Nov 18:37, 4a78f67, commit 14</title>
-<line x1="109.7" y1="301.7" x2="109.7" y2="275.7" stroke="#8a8a8a" stroke-width="1"/>
-<circle cx="109.7" cy="301.7" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
-<circle cx="109.7" cy="275.7" r="9" fill="#191919" stroke="#ffffff" stroke-width="2"/><text x="109.7" y="279.7" font-size="11" font-weight="700" fill="#ffffff" text-anchor="middle">2</text>
+<line x1="108.7" y1="301.7" x2="108.7" y2="275.7" stroke="#8a8a8a" stroke-width="1"/>
+<circle cx="108.7" cy="301.7" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="108.7" cy="275.7" r="9" fill="#191919" stroke="#ffffff" stroke-width="2"/><text x="108.7" y="279.7" font-size="11" font-weight="700" fill="#ffffff" text-anchor="middle">2</text>
 </g>
 <g>
 <title>3. first command lists: 28 Nov 23:35, 9026130, commit 58</title>
-<line x1="195.9" y1="269.5" x2="195.9" y2="243.5" stroke="#8a8a8a" stroke-width="1"/>
-<circle cx="195.9" cy="269.5" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
-<circle cx="195.9" cy="243.5" r="9" fill="#191919" stroke="#ffffff" stroke-width="2"/><text x="195.9" y="247.5" font-size="11" font-weight="700" fill="#ffffff" text-anchor="middle">3</text>
+<line x1="192.9" y1="269.5" x2="192.9" y2="243.5" stroke="#8a8a8a" stroke-width="1"/>
+<circle cx="192.9" cy="269.5" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="192.9" cy="243.5" r="9" fill="#191919" stroke="#ffffff" stroke-width="2"/><text x="192.9" y="247.5" font-size="11" font-weight="700" fill="#ffffff" text-anchor="middle">3</text>
 </g>
 <g>
 <title>4. first frame presented: 29 Nov 00:06, cc29112, commit 63</title>
-<line x1="204.9" y1="265.8" x2="204.9" y2="217.8" stroke="#8a8a8a" stroke-width="1"/>
-<circle cx="204.9" cy="265.8" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
-<circle cx="204.9" cy="217.8" r="9" fill="#191919" stroke="#ffffff" stroke-width="2"/><text x="204.9" y="221.8" font-size="11" font-weight="700" fill="#ffffff" text-anchor="middle">4</text>
+<line x1="201.7" y1="265.8" x2="201.7" y2="217.8" stroke="#8a8a8a" stroke-width="1"/>
+<circle cx="201.7" cy="265.8" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="201.7" cy="217.8" r="9" fill="#191919" stroke="#ffffff" stroke-width="2"/><text x="201.7" y="221.8" font-size="11" font-weight="700" fill="#ffffff" text-anchor="middle">4</text>
 </g>
 <g>
 <title>5. first host draw calls: 29 Nov 03:14, cf9edcf, commit 104</title>
-<line x1="259.6" y1="235.7" x2="259.6" y2="209.7" stroke="#8a8a8a" stroke-width="1"/>
-<circle cx="259.6" cy="235.7" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
-<circle cx="259.6" cy="209.7" r="9" fill="#191919" stroke="#ffffff" stroke-width="2"/><text x="259.6" y="213.7" font-size="11" font-weight="700" fill="#ffffff" text-anchor="middle">5</text>
+<line x1="255.2" y1="235.7" x2="255.2" y2="209.7" stroke="#8a8a8a" stroke-width="1"/>
+<circle cx="255.2" cy="235.7" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="255.2" cy="209.7" r="9" fill="#191919" stroke="#ffffff" stroke-width="2"/><text x="255.2" y="213.7" font-size="11" font-weight="700" fill="#ffffff" text-anchor="middle">5</text>
 </g>
 <g>
 <title>6. first content: interface: 29 Nov 09:24, 0762ff1, commit 140</title>
-<line x1="366.7" y1="209.3" x2="366.7" y2="183.3" stroke="#8a8a8a" stroke-width="1"/>
-<circle cx="366.7" cy="209.3" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
-<circle cx="366.7" cy="183.3" r="9" fill="#191919" stroke="#ffffff" stroke-width="2"/><text x="366.7" y="187.3" font-size="11" font-weight="700" fill="#ffffff" text-anchor="middle">6</text>
+<line x1="359.8" y1="209.3" x2="359.8" y2="183.3" stroke="#8a8a8a" stroke-width="1"/>
+<circle cx="359.8" cy="209.3" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="359.8" cy="183.3" r="9" fill="#191919" stroke="#ffffff" stroke-width="2"/><text x="359.8" y="187.3" font-size="11" font-weight="700" fill="#ffffff" text-anchor="middle">6</text>
 </g>
 <g>
 <title>7. GPU code on the CPU: 29 Nov 10:57, 70e03a4, commit 145</title>
-<line x1="393.7" y1="205.7" x2="393.7" y2="179.7" stroke="#8a8a8a" stroke-width="1"/>
-<circle cx="393.7" cy="205.7" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
-<circle cx="393.7" cy="179.7" r="9" fill="#191919" stroke="#ffffff" stroke-width="2"/><text x="393.7" y="183.7" font-size="11" font-weight="700" fill="#ffffff" text-anchor="middle">7</text>
+<line x1="386.3" y1="205.7" x2="386.3" y2="179.7" stroke="#8a8a8a" stroke-width="1"/>
+<circle cx="386.3" cy="205.7" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="386.3" cy="179.7" r="9" fill="#191919" stroke="#ffffff" stroke-width="2"/><text x="386.3" y="183.7" font-size="11" font-weight="700" fill="#ffffff" text-anchor="middle">7</text>
 </g>
 <g>
 <title>8. past the first screen: 29 Nov 12:06, 3f98dea, commit 150</title>
-<line x1="413.7" y1="202.0" x2="413.7" y2="154.0" stroke="#8a8a8a" stroke-width="1"/>
-<circle cx="413.7" cy="202.0" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
-<circle cx="413.7" cy="154.0" r="9" fill="#191919" stroke="#ffffff" stroke-width="2"/><text x="413.7" y="158.0" font-size="11" font-weight="700" fill="#ffffff" text-anchor="middle">8</text>
+<line x1="405.8" y1="202.0" x2="405.8" y2="154.0" stroke="#8a8a8a" stroke-width="1"/>
+<circle cx="405.8" cy="202.0" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="405.8" cy="154.0" r="9" fill="#191919" stroke="#ffffff" stroke-width="2"/><text x="405.8" y="158.0" font-size="11" font-weight="700" fill="#ffffff" text-anchor="middle">8</text>
 </g>
 <g>
 <title>9. world frames recorded: 29 Nov 15:32, bf495e1, commit 163</title>
-<line x1="473.5" y1="192.5" x2="473.5" y2="166.5" stroke="#8a8a8a" stroke-width="1"/>
-<circle cx="473.5" cy="192.5" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
-<circle cx="473.5" cy="166.5" r="9" fill="#191919" stroke="#ffffff" stroke-width="2"/><text x="473.5" y="170.5" font-size="11" font-weight="700" fill="#ffffff" text-anchor="middle">9</text>
+<line x1="464.2" y1="192.5" x2="464.2" y2="166.5" stroke="#8a8a8a" stroke-width="1"/>
+<circle cx="464.2" cy="192.5" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="464.2" cy="166.5" r="9" fill="#191919" stroke="#ffffff" stroke-width="2"/><text x="464.2" y="170.5" font-size="11" font-weight="700" fill="#ffffff" text-anchor="middle">9</text>
 </g>
 <g>
 <title>10. depth of the world: 29 Nov 17:12, da62829, commit 172</title>
-<line x1="502.6" y1="185.9" x2="502.6" y2="159.9" stroke="#8a8a8a" stroke-width="1"/>
-<circle cx="502.6" cy="185.9" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
-<circle cx="502.6" cy="159.9" r="9" fill="#191919" stroke="#ffffff" stroke-width="2"/><text x="502.6" y="163.9" font-size="11" font-weight="700" fill="#ffffff" text-anchor="middle">10</text>
+<line x1="492.6" y1="185.9" x2="492.6" y2="159.9" stroke="#8a8a8a" stroke-width="1"/>
+<circle cx="492.6" cy="185.9" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="492.6" cy="159.9" r="9" fill="#191919" stroke="#ffffff" stroke-width="2"/><text x="492.6" y="163.9" font-size="11" font-weight="700" fill="#ffffff" text-anchor="middle">10</text>
 </g>
 <g>
 <title>11. culling of the main view: 29 Nov 18:50, 70a9886, commit 186</title>
-<line x1="531.0" y1="175.6" x2="531.0" y2="149.6" stroke="#8a8a8a" stroke-width="1"/>
-<circle cx="531.0" cy="175.6" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
-<circle cx="531.0" cy="149.6" r="9" fill="#191919" stroke="#ffffff" stroke-width="2"/><text x="531.0" y="153.6" font-size="11" font-weight="700" fill="#ffffff" text-anchor="middle">11</text>
+<line x1="520.4" y1="175.6" x2="520.4" y2="149.6" stroke="#8a8a8a" stroke-width="1"/>
+<circle cx="520.4" cy="175.6" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="520.4" cy="149.6" r="9" fill="#191919" stroke="#ffffff" stroke-width="2"/><text x="520.4" y="153.6" font-size="11" font-weight="700" fill="#ffffff" text-anchor="middle">11</text>
 </g>
 <g>
 <title>12. video after the first screen: 30 Nov 03:58, d6a6681, commit 211</title>
-<line x1="689.8" y1="157.3" x2="689.8" y2="131.3" stroke="#8a8a8a" stroke-width="1"/>
-<circle cx="689.8" cy="157.3" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
-<circle cx="689.8" cy="131.3" r="9" fill="#191919" stroke="#ffffff" stroke-width="2"/><text x="689.8" y="135.3" font-size="11" font-weight="700" fill="#ffffff" text-anchor="middle">12</text>
+<line x1="675.6" y1="157.3" x2="675.6" y2="131.3" stroke="#8a8a8a" stroke-width="1"/>
+<circle cx="675.6" cy="157.3" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="675.6" cy="131.3" r="9" fill="#191919" stroke="#ffffff" stroke-width="2"/><text x="675.6" y="135.3" font-size="11" font-weight="700" fill="#ffffff" text-anchor="middle">12</text>
 </g>
 <g>
 <title>13. gate 1: first screen: 30 Nov 09:36, c04023e, commit 217</title>
-<line x1="787.9" y1="152.9" x2="787.9" y2="126.9" stroke="#8a8a8a" stroke-width="1"/>
-<circle cx="787.9" cy="152.9" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
-<circle cx="787.9" cy="126.9" r="9" fill="#191919" stroke="#ffffff" stroke-width="2"/><text x="787.9" y="130.9" font-size="11" font-weight="700" fill="#ffffff" text-anchor="middle">13</text>
+<line x1="771.4" y1="152.9" x2="771.4" y2="126.9" stroke="#8a8a8a" stroke-width="1"/>
+<circle cx="771.4" cy="152.9" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="771.4" cy="126.9" r="9" fill="#191919" stroke="#ffffff" stroke-width="2"/><text x="771.4" y="130.9" font-size="11" font-weight="700" fill="#ffffff" text-anchor="middle">13</text>
 </g>
 <circle cx="44.0" cy="382.0" r="9" fill="#191919" stroke="#ffffff" stroke-width="2"/><text x="44.0" y="386.0" font-size="11" font-weight="700" fill="#ffffff" text-anchor="middle">1</text>
 <text x="62.0" y="386.5" font-size="13" font-weight="400" fill="#666666" text-anchor="start" style="font-variant-numeric: tabular-nums">28 Nov 16:47</text>
@@ -277,10 +280,10 @@
 <text x="474.0" y="516.5" font-size="13" font-weight="400" fill="#666666" text-anchor="start" style="font-variant-numeric: tabular-nums">30 Nov 09:36</text>
 <text x="576.0" y="516.5" font-size="13" font-weight="400" fill="#191919" text-anchor="start">gate 1: first screen</text>
 </svg>
-<svg xmlns="http://www.w3.org/2000/svg" class="chart-dark" width="880" height="572" viewBox="0 0 880 572" role="img" aria-label="Line chart of the 219 commits on main over time, with 13 points of the work: 1. Xbox One triangle, 28 Nov 16:47 UTC; 2. title runs under Wine, 28 Nov 18:37 UTC; 3. first command lists, 28 Nov 23:35 UTC; 4. first frame presented, 29 Nov 00:06 UTC; 5. first host draw calls, 29 Nov 03:14 UTC; 6. first content: interface, 29 Nov 09:24 UTC; 7. GPU code on the CPU, 29 Nov 10:57 UTC; 8. past the first screen, 29 Nov 12:06 UTC; 9. world frames recorded, 29 Nov 15:32 UTC; 10. depth of the world, 29 Nov 17:12 UTC; 11. culling of the main view, 29 Nov 18:50 UTC; 12. video after the first screen, 30 Nov 03:58 UTC; 13. gate 1: first screen, 30 Nov 09:36 UTC" font-family="-apple-system, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" class="chart-dark" width="880" height="572" viewBox="0 0 880 572" role="img" aria-label="Line chart of the 220 commits on main over time, with 13 points of the work: 1. Xbox One triangle, 28 Nov 16:47 UTC; 2. title runs under Wine, 28 Nov 18:37 UTC; 3. first command lists, 28 Nov 23:35 UTC; 4. first frame presented, 29 Nov 00:06 UTC; 5. first host draw calls, 29 Nov 03:14 UTC; 6. first content: interface, 29 Nov 09:24 UTC; 7. GPU code on the CPU, 29 Nov 10:57 UTC; 8. past the first screen, 29 Nov 12:06 UTC; 9. world frames recorded, 29 Nov 15:32 UTC; 10. depth of the world, 29 Nov 17:12 UTC; 11. culling of the main view, 29 Nov 18:50 UTC; 12. video after the first screen, 30 Nov 03:58 UTC; 13. gate 1: first screen, 30 Nov 09:36 UTC" font-family="-apple-system, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif">
 <rect x="0.5" y="0.5" width="879" height="571" rx="10" fill="#191919" stroke="#333333"/>
 <text x="28.0" y="36.0" font-size="16" font-weight="600" fill="#efefef" text-anchor="start">Commits on main and the points of the work</text>
-<text x="28.0" y="58.0" font-size="13" font-weight="400" fill="#9c9c9c" text-anchor="start">219 commits without merges, up to 42f4855. Times are UTC. The numbers mark the points listed below.</text>
+<text x="28.0" y="58.0" font-size="13" font-weight="400" fill="#9c9c9c" text-anchor="start">220 commits without merges, up to 48b794d. Times are UTC. The numbers mark the points listed below.</text>
 <line x1="64" y1="312.0" x2="812" y2="312.0" stroke="#474747" stroke-width="1"/>
 <text x="54.0" y="316.0" font-size="12" font-weight="400" fill="#9c9c9c" text-anchor="end" style="font-variant-numeric: tabular-nums">0</text>
 <line x1="64" y1="238.7" x2="812" y2="238.7" stroke="#303030" stroke-width="1"/>
@@ -289,103 +292,105 @@
 <text x="54.0" y="169.3" font-size="12" font-weight="400" fill="#9c9c9c" text-anchor="end" style="font-variant-numeric: tabular-nums">200</text>
 <line x1="64" y1="92.0" x2="812" y2="92.0" stroke="#303030" stroke-width="1"/>
 <text x="54.0" y="96.0" font-size="12" font-weight="400" fill="#9c9c9c" text-anchor="end" style="font-variant-numeric: tabular-nums">300</text>
-<line x1="98.8" y1="312" x2="98.8" y2="317" stroke="#474747" stroke-width="1"/>
-<text x="98.8" y="332.0" font-size="12" font-weight="400" fill="#9c9c9c" text-anchor="middle" style="font-variant-numeric: tabular-nums">18:00</text>
-<text x="98.8" y="348.0" font-size="12" font-weight="400" fill="#9c9c9c" text-anchor="middle">28 Nov</text>
-<line x1="203.2" y1="312" x2="203.2" y2="317" stroke="#474747" stroke-width="1"/>
-<text x="203.2" y="332.0" font-size="12" font-weight="400" fill="#9c9c9c" text-anchor="middle" style="font-variant-numeric: tabular-nums">00:00</text>
-<text x="203.2" y="348.0" font-size="12" font-weight="400" fill="#9c9c9c" text-anchor="middle">29 Nov</text>
-<line x1="307.5" y1="312" x2="307.5" y2="317" stroke="#474747" stroke-width="1"/>
-<text x="307.5" y="332.0" font-size="12" font-weight="400" fill="#9c9c9c" text-anchor="middle" style="font-variant-numeric: tabular-nums">06:00</text>
-<line x1="411.9" y1="312" x2="411.9" y2="317" stroke="#474747" stroke-width="1"/>
-<text x="411.9" y="332.0" font-size="12" font-weight="400" fill="#9c9c9c" text-anchor="middle" style="font-variant-numeric: tabular-nums">12:00</text>
-<line x1="516.3" y1="312" x2="516.3" y2="317" stroke="#474747" stroke-width="1"/>
-<text x="516.3" y="332.0" font-size="12" font-weight="400" fill="#9c9c9c" text-anchor="middle" style="font-variant-numeric: tabular-nums">18:00</text>
-<line x1="620.7" y1="312" x2="620.7" y2="317" stroke="#474747" stroke-width="1"/>
-<text x="620.7" y="332.0" font-size="12" font-weight="400" fill="#9c9c9c" text-anchor="middle" style="font-variant-numeric: tabular-nums">00:00</text>
-<text x="620.7" y="348.0" font-size="12" font-weight="400" fill="#9c9c9c" text-anchor="middle">30 Nov</text>
-<line x1="725.0" y1="312" x2="725.0" y2="317" stroke="#474747" stroke-width="1"/>
-<text x="725.0" y="332.0" font-size="12" font-weight="400" fill="#9c9c9c" text-anchor="middle" style="font-variant-numeric: tabular-nums">06:00</text>
-<path d="M75.0 312 L75.0 311.3 77.7 310.5 78.8 309.8 90.7 309.1 91.1 308.3 93.5 307.6 98.3 306.9 98.7 306.1 99.9 305.4 101.3 304.7 106.4 303.9 107.8 303.2 109.4 302.5 109.7 301.7 115.0 301.0 115.0 300.3 115.0 299.5 115.0 298.8 115.0 298.1 116.9 297.3 116.9 296.6 116.9 295.9 116.9 295.1 121.0 294.4 123.9 293.7 123.9 292.9 130.3 292.2 130.3 291.5 130.3 290.7 130.3 290.0 156.6 289.3 156.6 288.5 156.7 287.8 156.7 287.1 156.8 286.3 156.9 285.6 156.9 284.9 157.0 284.1 157.1 283.4 157.1 282.7 157.2 281.9 157.3 281.2 170.0 280.5 170.1 279.7 170.2 279.0 170.2 278.3 170.3 277.5 170.4 276.8 170.4 276.1 176.9 275.3 180.5 274.6 180.6 273.9 180.6 273.1 182.9 272.4 187.3 271.7 190.9 270.9 195.3 270.2 195.9 269.5 198.9 268.7 199.2 268.0 204.3 267.3 204.5 266.5 204.9 265.8 207.4 265.1 208.4 264.3 208.8 263.6 213.3 262.9 215.2 262.1 219.4 261.4 221.0 260.7 227.2 259.9 229.7 259.2 230.2 258.5 231.6 257.7 232.5 257.0 234.8 256.3 234.9 255.5 235.0 254.8 235.0 254.1 236.1 253.3 236.1 252.6 236.1 251.9 236.1 251.1 236.1 250.4 236.1 249.7 236.1 248.9 236.1 248.2 236.2 247.5 236.9 246.7 236.9 246.0 236.9 245.3 236.9 244.5 236.9 243.8 236.9 243.1 236.9 242.3 244.6 241.6 245.7 240.9 246.2 240.1 247.0 239.4 249.5 238.7 251.3 237.9 255.2 237.2 255.2 236.5 259.6 235.7 266.6 235.0 276.1 234.3 276.2 233.5 276.6 232.8 276.6 232.1 277.0 231.3 277.3 230.6 278.6 229.9 280.1 229.1 280.7 228.4 284.3 227.7 288.8 226.9 289.0 226.2 289.2 225.5 292.4 224.7 292.6 224.0 294.4 223.3 294.7 222.5 297.1 221.8 297.4 221.1 297.8 220.3 300.4 219.6 300.4 218.9 301.0 218.1 301.3 217.4 301.3 216.7 301.8 215.9 303.4 215.2 308.0 214.5 309.3 213.7 311.8 213.0 312.1 212.3 366.1 211.5 366.3 210.8 366.5 210.1 366.7 209.3 369.5 208.6 369.7 207.9 387.2 207.1 389.9 206.4 393.7 205.7 394.3 204.9 395.9 204.2 399.8 203.5 402.4 202.7 413.7 202.0 416.6 201.3 417.6 200.5 427.1 199.8 430.7 199.1 436.2 198.3 442.9 197.6 445.3 196.9 455.8 196.1 458.9 195.4 461.6 194.7 462.7 193.9 465.8 193.2 473.5 192.5 478.7 191.7 481.1 191.0 482.7 190.3 483.5 189.5 483.9 188.8 485.5 188.1 486.9 187.3 501.6 186.6 502.6 185.9 502.9 185.1 507.1 184.4 507.4 183.7 509.3 182.9 510.6 182.2 511.0 181.5 514.7 180.7 516.8 180.0 519.7 179.3 524.2 178.5 526.0 177.8 527.7 177.1 530.3 176.3 531.0 175.6 531.5 174.9 532.3 174.1 540.1 173.4 546.9 172.7 556.8 171.9 561.2 171.2 567.6 170.5 568.4 169.7 569.0 169.0 569.6 168.3 585.3 167.5 586.0 166.8 586.3 166.1 589.2 165.3 592.4 164.6 594.4 163.9 595.5 163.1 598.6 162.4 609.9 161.7 616.9 160.9 618.1 160.2 620.0 159.5 620.4 158.7 654.9 158.0 689.8 157.3 704.7 156.5 729.1 155.8 755.8 155.1 763.9 154.3 766.5 153.6 787.9 152.9 793.1 152.1 811.9 151.4 811.9 151.4 L811.9 312 Z" fill="#338ced" fill-opacity="0.1"/>
-<path d="M75.0 311.3 77.7 310.5 78.8 309.8 90.7 309.1 91.1 308.3 93.5 307.6 98.3 306.9 98.7 306.1 99.9 305.4 101.3 304.7 106.4 303.9 107.8 303.2 109.4 302.5 109.7 301.7 115.0 301.0 115.0 300.3 115.0 299.5 115.0 298.8 115.0 298.1 116.9 297.3 116.9 296.6 116.9 295.9 116.9 295.1 121.0 294.4 123.9 293.7 123.9 292.9 130.3 292.2 130.3 291.5 130.3 290.7 130.3 290.0 156.6 289.3 156.6 288.5 156.7 287.8 156.7 287.1 156.8 286.3 156.9 285.6 156.9 284.9 157.0 284.1 157.1 283.4 157.1 282.7 157.2 281.9 157.3 281.2 170.0 280.5 170.1 279.7 170.2 279.0 170.2 278.3 170.3 277.5 170.4 276.8 170.4 276.1 176.9 275.3 180.5 274.6 180.6 273.9 180.6 273.1 182.9 272.4 187.3 271.7 190.9 270.9 195.3 270.2 195.9 269.5 198.9 268.7 199.2 268.0 204.3 267.3 204.5 266.5 204.9 265.8 207.4 265.1 208.4 264.3 208.8 263.6 213.3 262.9 215.2 262.1 219.4 261.4 221.0 260.7 227.2 259.9 229.7 259.2 230.2 258.5 231.6 257.7 232.5 257.0 234.8 256.3 234.9 255.5 235.0 254.8 235.0 254.1 236.1 253.3 236.1 252.6 236.1 251.9 236.1 251.1 236.1 250.4 236.1 249.7 236.1 248.9 236.1 248.2 236.2 247.5 236.9 246.7 236.9 246.0 236.9 245.3 236.9 244.5 236.9 243.8 236.9 243.1 236.9 242.3 244.6 241.6 245.7 240.9 246.2 240.1 247.0 239.4 249.5 238.7 251.3 237.9 255.2 237.2 255.2 236.5 259.6 235.7 266.6 235.0 276.1 234.3 276.2 233.5 276.6 232.8 276.6 232.1 277.0 231.3 277.3 230.6 278.6 229.9 280.1 229.1 280.7 228.4 284.3 227.7 288.8 226.9 289.0 226.2 289.2 225.5 292.4 224.7 292.6 224.0 294.4 223.3 294.7 222.5 297.1 221.8 297.4 221.1 297.8 220.3 300.4 219.6 300.4 218.9 301.0 218.1 301.3 217.4 301.3 216.7 301.8 215.9 303.4 215.2 308.0 214.5 309.3 213.7 311.8 213.0 312.1 212.3 366.1 211.5 366.3 210.8 366.5 210.1 366.7 209.3 369.5 208.6 369.7 207.9 387.2 207.1 389.9 206.4 393.7 205.7 394.3 204.9 395.9 204.2 399.8 203.5 402.4 202.7 413.7 202.0 416.6 201.3 417.6 200.5 427.1 199.8 430.7 199.1 436.2 198.3 442.9 197.6 445.3 196.9 455.8 196.1 458.9 195.4 461.6 194.7 462.7 193.9 465.8 193.2 473.5 192.5 478.7 191.7 481.1 191.0 482.7 190.3 483.5 189.5 483.9 188.8 485.5 188.1 486.9 187.3 501.6 186.6 502.6 185.9 502.9 185.1 507.1 184.4 507.4 183.7 509.3 182.9 510.6 182.2 511.0 181.5 514.7 180.7 516.8 180.0 519.7 179.3 524.2 178.5 526.0 177.8 527.7 177.1 530.3 176.3 531.0 175.6 531.5 174.9 532.3 174.1 540.1 173.4 546.9 172.7 556.8 171.9 561.2 171.2 567.6 170.5 568.4 169.7 569.0 169.0 569.6 168.3 585.3 167.5 586.0 166.8 586.3 166.1 589.2 165.3 592.4 164.6 594.4 163.9 595.5 163.1 598.6 162.4 609.9 161.7 616.9 160.9 618.1 160.2 620.0 159.5 620.4 158.7 654.9 158.0 689.8 157.3 704.7 156.5 729.1 155.8 755.8 155.1 763.9 154.3 766.5 153.6 787.9 152.9 793.1 152.1 811.9 151.4 811.9 151.4" fill="none" stroke="#338ced" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
-<text x="819.9" y="155.4" font-size="12" font-weight="600" fill="#efefef" text-anchor="start" style="font-variant-numeric: tabular-nums">219</text>
+<line x1="98.0" y1="312" x2="98.0" y2="317" stroke="#474747" stroke-width="1"/>
+<text x="98.0" y="332.0" font-size="12" font-weight="400" fill="#9c9c9c" text-anchor="middle" style="font-variant-numeric: tabular-nums">18:00</text>
+<text x="98.0" y="348.0" font-size="12" font-weight="400" fill="#9c9c9c" text-anchor="middle">28 Nov</text>
+<line x1="200.0" y1="312" x2="200.0" y2="317" stroke="#474747" stroke-width="1"/>
+<text x="200.0" y="332.0" font-size="12" font-weight="400" fill="#9c9c9c" text-anchor="middle" style="font-variant-numeric: tabular-nums">00:00</text>
+<text x="200.0" y="348.0" font-size="12" font-weight="400" fill="#9c9c9c" text-anchor="middle">29 Nov</text>
+<line x1="302.0" y1="312" x2="302.0" y2="317" stroke="#474747" stroke-width="1"/>
+<text x="302.0" y="332.0" font-size="12" font-weight="400" fill="#9c9c9c" text-anchor="middle" style="font-variant-numeric: tabular-nums">06:00</text>
+<line x1="404.0" y1="312" x2="404.0" y2="317" stroke="#474747" stroke-width="1"/>
+<text x="404.0" y="332.0" font-size="12" font-weight="400" fill="#9c9c9c" text-anchor="middle" style="font-variant-numeric: tabular-nums">12:00</text>
+<line x1="506.0" y1="312" x2="506.0" y2="317" stroke="#474747" stroke-width="1"/>
+<text x="506.0" y="332.0" font-size="12" font-weight="400" fill="#9c9c9c" text-anchor="middle" style="font-variant-numeric: tabular-nums">18:00</text>
+<line x1="608.0" y1="312" x2="608.0" y2="317" stroke="#474747" stroke-width="1"/>
+<text x="608.0" y="332.0" font-size="12" font-weight="400" fill="#9c9c9c" text-anchor="middle" style="font-variant-numeric: tabular-nums">00:00</text>
+<text x="608.0" y="348.0" font-size="12" font-weight="400" fill="#9c9c9c" text-anchor="middle">30 Nov</text>
+<line x1="710.0" y1="312" x2="710.0" y2="317" stroke="#474747" stroke-width="1"/>
+<text x="710.0" y="332.0" font-size="12" font-weight="400" fill="#9c9c9c" text-anchor="middle" style="font-variant-numeric: tabular-nums">06:00</text>
+<line x1="812.0" y1="312" x2="812.0" y2="317" stroke="#474747" stroke-width="1"/>
+<text x="812.0" y="332.0" font-size="12" font-weight="400" fill="#9c9c9c" text-anchor="middle" style="font-variant-numeric: tabular-nums">12:00</text>
+<path d="M74.8 312 L74.8 311.3 77.4 310.5 78.4 309.8 90.1 309.1 90.5 308.3 92.8 307.6 97.6 306.9 97.9 306.1 99.0 305.4 100.5 304.7 105.4 303.9 106.8 303.2 108.3 302.5 108.7 301.7 113.8 301.0 113.8 300.3 113.8 299.5 113.8 298.8 113.8 298.1 115.7 297.3 115.7 296.6 115.7 295.9 115.7 295.1 119.7 294.4 122.6 293.7 122.6 292.9 128.8 292.2 128.8 291.5 128.8 290.7 128.8 290.0 154.5 289.3 154.5 288.5 154.6 287.8 154.6 287.1 154.7 286.3 154.8 285.6 154.8 284.9 154.9 284.1 154.9 283.4 155.0 282.7 155.1 281.9 155.1 281.2 167.6 280.5 167.7 279.7 167.8 279.0 167.8 278.3 167.9 277.5 168.0 276.8 168.0 276.1 174.3 275.3 177.9 274.6 177.9 273.9 178.0 273.1 180.2 272.4 184.5 271.7 188.0 270.9 192.3 270.2 192.9 269.5 195.8 268.7 196.2 268.0 201.1 267.3 201.3 266.5 201.7 265.8 204.2 265.1 205.1 264.3 205.5 263.6 209.9 262.9 211.8 262.1 215.9 261.4 217.4 260.7 223.5 259.9 226.0 259.2 226.5 258.5 227.7 257.7 228.7 257.0 230.9 256.3 231.0 255.5 231.1 254.8 231.1 254.1 232.2 253.3 232.2 252.6 232.2 251.9 232.2 251.1 232.2 250.4 232.2 249.7 232.2 248.9 232.2 248.2 232.3 247.5 232.9 246.7 232.9 246.0 232.9 245.3 232.9 244.5 232.9 243.8 232.9 243.1 232.9 242.3 240.5 241.6 241.6 240.9 242.1 240.1 242.8 239.4 245.3 238.7 247.0 237.9 250.8 237.2 250.9 236.5 255.2 235.7 262.0 235.0 271.3 234.3 271.4 233.5 271.7 232.8 271.7 232.1 272.2 231.3 272.5 230.6 273.7 229.9 275.2 229.1 275.7 228.4 279.3 227.7 283.7 226.9 283.9 226.2 284.1 225.5 287.2 224.7 287.4 224.0 289.2 223.3 289.5 222.5 291.8 221.8 292.1 221.1 292.5 220.3 295.0 219.6 295.1 218.9 295.6 218.1 295.9 217.4 295.9 216.7 296.4 215.9 298.0 215.2 302.5 214.5 303.7 213.7 306.1 213.0 306.4 212.3 359.2 211.5 359.4 210.8 359.6 210.1 359.8 209.3 362.6 208.6 362.8 207.9 379.9 207.1 382.5 206.4 386.3 205.7 386.8 204.9 388.4 204.2 392.2 203.5 394.7 202.7 405.8 202.0 408.6 201.3 409.6 200.5 418.8 199.8 422.4 199.1 427.7 198.3 434.3 197.6 436.7 196.9 446.9 196.1 449.9 195.4 452.6 194.7 453.6 193.9 456.7 193.2 464.2 192.5 469.2 191.7 471.7 191.0 473.2 190.3 474.0 189.5 474.3 188.8 476.0 188.1 477.2 187.3 491.7 186.6 492.6 185.9 492.9 185.1 497.0 184.4 497.3 183.7 499.2 182.9 500.5 182.2 500.8 181.5 504.4 180.7 506.5 180.0 509.3 179.3 513.7 178.5 515.5 177.8 517.2 177.1 519.7 176.3 520.4 175.6 520.9 174.9 521.6 174.1 529.3 173.4 536.0 172.7 545.6 171.9 549.9 171.2 556.2 170.5 556.9 169.7 557.5 169.0 558.1 168.3 573.5 167.5 574.2 166.8 574.4 166.1 577.3 165.3 580.4 164.6 582.3 163.9 583.5 163.1 586.5 162.4 597.5 161.7 604.3 160.9 605.5 160.2 607.4 159.5 607.8 158.7 641.4 158.0 675.6 157.3 690.1 156.5 714.0 155.8 740.1 155.1 748.0 154.3 750.5 153.6 771.4 152.9 776.5 152.1 794.9 151.4 795.3 150.7 795.3 150.7 L795.3 312 Z" fill="#338ced" fill-opacity="0.1"/>
+<path d="M74.8 311.3 77.4 310.5 78.4 309.8 90.1 309.1 90.5 308.3 92.8 307.6 97.6 306.9 97.9 306.1 99.0 305.4 100.5 304.7 105.4 303.9 106.8 303.2 108.3 302.5 108.7 301.7 113.8 301.0 113.8 300.3 113.8 299.5 113.8 298.8 113.8 298.1 115.7 297.3 115.7 296.6 115.7 295.9 115.7 295.1 119.7 294.4 122.6 293.7 122.6 292.9 128.8 292.2 128.8 291.5 128.8 290.7 128.8 290.0 154.5 289.3 154.5 288.5 154.6 287.8 154.6 287.1 154.7 286.3 154.8 285.6 154.8 284.9 154.9 284.1 154.9 283.4 155.0 282.7 155.1 281.9 155.1 281.2 167.6 280.5 167.7 279.7 167.8 279.0 167.8 278.3 167.9 277.5 168.0 276.8 168.0 276.1 174.3 275.3 177.9 274.6 177.9 273.9 178.0 273.1 180.2 272.4 184.5 271.7 188.0 270.9 192.3 270.2 192.9 269.5 195.8 268.7 196.2 268.0 201.1 267.3 201.3 266.5 201.7 265.8 204.2 265.1 205.1 264.3 205.5 263.6 209.9 262.9 211.8 262.1 215.9 261.4 217.4 260.7 223.5 259.9 226.0 259.2 226.5 258.5 227.7 257.7 228.7 257.0 230.9 256.3 231.0 255.5 231.1 254.8 231.1 254.1 232.2 253.3 232.2 252.6 232.2 251.9 232.2 251.1 232.2 250.4 232.2 249.7 232.2 248.9 232.2 248.2 232.3 247.5 232.9 246.7 232.9 246.0 232.9 245.3 232.9 244.5 232.9 243.8 232.9 243.1 232.9 242.3 240.5 241.6 241.6 240.9 242.1 240.1 242.8 239.4 245.3 238.7 247.0 237.9 250.8 237.2 250.9 236.5 255.2 235.7 262.0 235.0 271.3 234.3 271.4 233.5 271.7 232.8 271.7 232.1 272.2 231.3 272.5 230.6 273.7 229.9 275.2 229.1 275.7 228.4 279.3 227.7 283.7 226.9 283.9 226.2 284.1 225.5 287.2 224.7 287.4 224.0 289.2 223.3 289.5 222.5 291.8 221.8 292.1 221.1 292.5 220.3 295.0 219.6 295.1 218.9 295.6 218.1 295.9 217.4 295.9 216.7 296.4 215.9 298.0 215.2 302.5 214.5 303.7 213.7 306.1 213.0 306.4 212.3 359.2 211.5 359.4 210.8 359.6 210.1 359.8 209.3 362.6 208.6 362.8 207.9 379.9 207.1 382.5 206.4 386.3 205.7 386.8 204.9 388.4 204.2 392.2 203.5 394.7 202.7 405.8 202.0 408.6 201.3 409.6 200.5 418.8 199.8 422.4 199.1 427.7 198.3 434.3 197.6 436.7 196.9 446.9 196.1 449.9 195.4 452.6 194.7 453.6 193.9 456.7 193.2 464.2 192.5 469.2 191.7 471.7 191.0 473.2 190.3 474.0 189.5 474.3 188.8 476.0 188.1 477.2 187.3 491.7 186.6 492.6 185.9 492.9 185.1 497.0 184.4 497.3 183.7 499.2 182.9 500.5 182.2 500.8 181.5 504.4 180.7 506.5 180.0 509.3 179.3 513.7 178.5 515.5 177.8 517.2 177.1 519.7 176.3 520.4 175.6 520.9 174.9 521.6 174.1 529.3 173.4 536.0 172.7 545.6 171.9 549.9 171.2 556.2 170.5 556.9 169.7 557.5 169.0 558.1 168.3 573.5 167.5 574.2 166.8 574.4 166.1 577.3 165.3 580.4 164.6 582.3 163.9 583.5 163.1 586.5 162.4 597.5 161.7 604.3 160.9 605.5 160.2 607.4 159.5 607.8 158.7 641.4 158.0 675.6 157.3 690.1 156.5 714.0 155.8 740.1 155.1 748.0 154.3 750.5 153.6 771.4 152.9 776.5 152.1 794.9 151.4 795.3 150.7 795.3 150.7" fill="none" stroke="#338ced" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="803.3" y="154.7" font-size="12" font-weight="600" fill="#efefef" text-anchor="start" style="font-variant-numeric: tabular-nums">220</text>
 <g>
 <title>1. Xbox One triangle: 28 Nov 16:47, 8f13362, commit 2</title>
-<line x1="77.7" y1="310.5" x2="77.7" y2="284.5" stroke="#7a7a7a" stroke-width="1"/>
-<circle cx="77.7" cy="310.5" r="4" fill="#338ced" stroke="#191919" stroke-width="2"/>
-<circle cx="77.7" cy="284.5" r="9" fill="#efefef" stroke="#191919" stroke-width="2"/><text x="77.7" y="288.5" font-size="11" font-weight="700" fill="#191919" text-anchor="middle">1</text>
+<line x1="77.4" y1="310.5" x2="77.4" y2="284.5" stroke="#7a7a7a" stroke-width="1"/>
+<circle cx="77.4" cy="310.5" r="4" fill="#338ced" stroke="#191919" stroke-width="2"/>
+<circle cx="77.4" cy="284.5" r="9" fill="#efefef" stroke="#191919" stroke-width="2"/><text x="77.4" y="288.5" font-size="11" font-weight="700" fill="#191919" text-anchor="middle">1</text>
 </g>
 <g>
 <title>2. title runs under Wine: 28 Nov 18:37, 4a78f67, commit 14</title>
-<line x1="109.7" y1="301.7" x2="109.7" y2="275.7" stroke="#7a7a7a" stroke-width="1"/>
-<circle cx="109.7" cy="301.7" r="4" fill="#338ced" stroke="#191919" stroke-width="2"/>
-<circle cx="109.7" cy="275.7" r="9" fill="#efefef" stroke="#191919" stroke-width="2"/><text x="109.7" y="279.7" font-size="11" font-weight="700" fill="#191919" text-anchor="middle">2</text>
+<line x1="108.7" y1="301.7" x2="108.7" y2="275.7" stroke="#7a7a7a" stroke-width="1"/>
+<circle cx="108.7" cy="301.7" r="4" fill="#338ced" stroke="#191919" stroke-width="2"/>
+<circle cx="108.7" cy="275.7" r="9" fill="#efefef" stroke="#191919" stroke-width="2"/><text x="108.7" y="279.7" font-size="11" font-weight="700" fill="#191919" text-anchor="middle">2</text>
 </g>
 <g>
 <title>3. first command lists: 28 Nov 23:35, 9026130, commit 58</title>
-<line x1="195.9" y1="269.5" x2="195.9" y2="243.5" stroke="#7a7a7a" stroke-width="1"/>
-<circle cx="195.9" cy="269.5" r="4" fill="#338ced" stroke="#191919" stroke-width="2"/>
-<circle cx="195.9" cy="243.5" r="9" fill="#efefef" stroke="#191919" stroke-width="2"/><text x="195.9" y="247.5" font-size="11" font-weight="700" fill="#191919" text-anchor="middle">3</text>
+<line x1="192.9" y1="269.5" x2="192.9" y2="243.5" stroke="#7a7a7a" stroke-width="1"/>
+<circle cx="192.9" cy="269.5" r="4" fill="#338ced" stroke="#191919" stroke-width="2"/>
+<circle cx="192.9" cy="243.5" r="9" fill="#efefef" stroke="#191919" stroke-width="2"/><text x="192.9" y="247.5" font-size="11" font-weight="700" fill="#191919" text-anchor="middle">3</text>
 </g>
 <g>
 <title>4. first frame presented: 29 Nov 00:06, cc29112, commit 63</title>
-<line x1="204.9" y1="265.8" x2="204.9" y2="217.8" stroke="#7a7a7a" stroke-width="1"/>
-<circle cx="204.9" cy="265.8" r="4" fill="#338ced" stroke="#191919" stroke-width="2"/>
-<circle cx="204.9" cy="217.8" r="9" fill="#efefef" stroke="#191919" stroke-width="2"/><text x="204.9" y="221.8" font-size="11" font-weight="700" fill="#191919" text-anchor="middle">4</text>
+<line x1="201.7" y1="265.8" x2="201.7" y2="217.8" stroke="#7a7a7a" stroke-width="1"/>
+<circle cx="201.7" cy="265.8" r="4" fill="#338ced" stroke="#191919" stroke-width="2"/>
+<circle cx="201.7" cy="217.8" r="9" fill="#efefef" stroke="#191919" stroke-width="2"/><text x="201.7" y="221.8" font-size="11" font-weight="700" fill="#191919" text-anchor="middle">4</text>
 </g>
 <g>
 <title>5. first host draw calls: 29 Nov 03:14, cf9edcf, commit 104</title>
-<line x1="259.6" y1="235.7" x2="259.6" y2="209.7" stroke="#7a7a7a" stroke-width="1"/>
-<circle cx="259.6" cy="235.7" r="4" fill="#338ced" stroke="#191919" stroke-width="2"/>
-<circle cx="259.6" cy="209.7" r="9" fill="#efefef" stroke="#191919" stroke-width="2"/><text x="259.6" y="213.7" font-size="11" font-weight="700" fill="#191919" text-anchor="middle">5</text>
+<line x1="255.2" y1="235.7" x2="255.2" y2="209.7" stroke="#7a7a7a" stroke-width="1"/>
+<circle cx="255.2" cy="235.7" r="4" fill="#338ced" stroke="#191919" stroke-width="2"/>
+<circle cx="255.2" cy="209.7" r="9" fill="#efefef" stroke="#191919" stroke-width="2"/><text x="255.2" y="213.7" font-size="11" font-weight="700" fill="#191919" text-anchor="middle">5</text>
 </g>
 <g>
 <title>6. first content: interface: 29 Nov 09:24, 0762ff1, commit 140</title>
-<line x1="366.7" y1="209.3" x2="366.7" y2="183.3" stroke="#7a7a7a" stroke-width="1"/>
-<circle cx="366.7" cy="209.3" r="4" fill="#338ced" stroke="#191919" stroke-width="2"/>
-<circle cx="366.7" cy="183.3" r="9" fill="#efefef" stroke="#191919" stroke-width="2"/><text x="366.7" y="187.3" font-size="11" font-weight="700" fill="#191919" text-anchor="middle">6</text>
+<line x1="359.8" y1="209.3" x2="359.8" y2="183.3" stroke="#7a7a7a" stroke-width="1"/>
+<circle cx="359.8" cy="209.3" r="4" fill="#338ced" stroke="#191919" stroke-width="2"/>
+<circle cx="359.8" cy="183.3" r="9" fill="#efefef" stroke="#191919" stroke-width="2"/><text x="359.8" y="187.3" font-size="11" font-weight="700" fill="#191919" text-anchor="middle">6</text>
 </g>
 <g>
 <title>7. GPU code on the CPU: 29 Nov 10:57, 70e03a4, commit 145</title>
-<line x1="393.7" y1="205.7" x2="393.7" y2="179.7" stroke="#7a7a7a" stroke-width="1"/>
-<circle cx="393.7" cy="205.7" r="4" fill="#338ced" stroke="#191919" stroke-width="2"/>
-<circle cx="393.7" cy="179.7" r="9" fill="#efefef" stroke="#191919" stroke-width="2"/><text x="393.7" y="183.7" font-size="11" font-weight="700" fill="#191919" text-anchor="middle">7</text>
+<line x1="386.3" y1="205.7" x2="386.3" y2="179.7" stroke="#7a7a7a" stroke-width="1"/>
+<circle cx="386.3" cy="205.7" r="4" fill="#338ced" stroke="#191919" stroke-width="2"/>
+<circle cx="386.3" cy="179.7" r="9" fill="#efefef" stroke="#191919" stroke-width="2"/><text x="386.3" y="183.7" font-size="11" font-weight="700" fill="#191919" text-anchor="middle">7</text>
 </g>
 <g>
 <title>8. past the first screen: 29 Nov 12:06, 3f98dea, commit 150</title>
-<line x1="413.7" y1="202.0" x2="413.7" y2="154.0" stroke="#7a7a7a" stroke-width="1"/>
-<circle cx="413.7" cy="202.0" r="4" fill="#338ced" stroke="#191919" stroke-width="2"/>
-<circle cx="413.7" cy="154.0" r="9" fill="#efefef" stroke="#191919" stroke-width="2"/><text x="413.7" y="158.0" font-size="11" font-weight="700" fill="#191919" text-anchor="middle">8</text>
+<line x1="405.8" y1="202.0" x2="405.8" y2="154.0" stroke="#7a7a7a" stroke-width="1"/>
+<circle cx="405.8" cy="202.0" r="4" fill="#338ced" stroke="#191919" stroke-width="2"/>
+<circle cx="405.8" cy="154.0" r="9" fill="#efefef" stroke="#191919" stroke-width="2"/><text x="405.8" y="158.0" font-size="11" font-weight="700" fill="#191919" text-anchor="middle">8</text>
 </g>
 <g>
 <title>9. world frames recorded: 29 Nov 15:32, bf495e1, commit 163</title>
-<line x1="473.5" y1="192.5" x2="473.5" y2="166.5" stroke="#7a7a7a" stroke-width="1"/>
-<circle cx="473.5" cy="192.5" r="4" fill="#338ced" stroke="#191919" stroke-width="2"/>
-<circle cx="473.5" cy="166.5" r="9" fill="#efefef" stroke="#191919" stroke-width="2"/><text x="473.5" y="170.5" font-size="11" font-weight="700" fill="#191919" text-anchor="middle">9</text>
+<line x1="464.2" y1="192.5" x2="464.2" y2="166.5" stroke="#7a7a7a" stroke-width="1"/>
+<circle cx="464.2" cy="192.5" r="4" fill="#338ced" stroke="#191919" stroke-width="2"/>
+<circle cx="464.2" cy="166.5" r="9" fill="#efefef" stroke="#191919" stroke-width="2"/><text x="464.2" y="170.5" font-size="11" font-weight="700" fill="#191919" text-anchor="middle">9</text>
 </g>
 <g>
 <title>10. depth of the world: 29 Nov 17:12, da62829, commit 172</title>
-<line x1="502.6" y1="185.9" x2="502.6" y2="159.9" stroke="#7a7a7a" stroke-width="1"/>
-<circle cx="502.6" cy="185.9" r="4" fill="#338ced" stroke="#191919" stroke-width="2"/>
-<circle cx="502.6" cy="159.9" r="9" fill="#efefef" stroke="#191919" stroke-width="2"/><text x="502.6" y="163.9" font-size="11" font-weight="700" fill="#191919" text-anchor="middle">10</text>
+<line x1="492.6" y1="185.9" x2="492.6" y2="159.9" stroke="#7a7a7a" stroke-width="1"/>
+<circle cx="492.6" cy="185.9" r="4" fill="#338ced" stroke="#191919" stroke-width="2"/>
+<circle cx="492.6" cy="159.9" r="9" fill="#efefef" stroke="#191919" stroke-width="2"/><text x="492.6" y="163.9" font-size="11" font-weight="700" fill="#191919" text-anchor="middle">10</text>
 </g>
 <g>
 <title>11. culling of the main view: 29 Nov 18:50, 70a9886, commit 186</title>
-<line x1="531.0" y1="175.6" x2="531.0" y2="149.6" stroke="#7a7a7a" stroke-width="1"/>
-<circle cx="531.0" cy="175.6" r="4" fill="#338ced" stroke="#191919" stroke-width="2"/>
-<circle cx="531.0" cy="149.6" r="9" fill="#efefef" stroke="#191919" stroke-width="2"/><text x="531.0" y="153.6" font-size="11" font-weight="700" fill="#191919" text-anchor="middle">11</text>
+<line x1="520.4" y1="175.6" x2="520.4" y2="149.6" stroke="#7a7a7a" stroke-width="1"/>
+<circle cx="520.4" cy="175.6" r="4" fill="#338ced" stroke="#191919" stroke-width="2"/>
+<circle cx="520.4" cy="149.6" r="9" fill="#efefef" stroke="#191919" stroke-width="2"/><text x="520.4" y="153.6" font-size="11" font-weight="700" fill="#191919" text-anchor="middle">11</text>
 </g>
 <g>
 <title>12. video after the first screen: 30 Nov 03:58, d6a6681, commit 211</title>
-<line x1="689.8" y1="157.3" x2="689.8" y2="131.3" stroke="#7a7a7a" stroke-width="1"/>
-<circle cx="689.8" cy="157.3" r="4" fill="#338ced" stroke="#191919" stroke-width="2"/>
-<circle cx="689.8" cy="131.3" r="9" fill="#efefef" stroke="#191919" stroke-width="2"/><text x="689.8" y="135.3" font-size="11" font-weight="700" fill="#191919" text-anchor="middle">12</text>
+<line x1="675.6" y1="157.3" x2="675.6" y2="131.3" stroke="#7a7a7a" stroke-width="1"/>
+<circle cx="675.6" cy="157.3" r="4" fill="#338ced" stroke="#191919" stroke-width="2"/>
+<circle cx="675.6" cy="131.3" r="9" fill="#efefef" stroke="#191919" stroke-width="2"/><text x="675.6" y="135.3" font-size="11" font-weight="700" fill="#191919" text-anchor="middle">12</text>
 </g>
 <g>
 <title>13. gate 1: first screen: 30 Nov 09:36, c04023e, commit 217</title>
-<line x1="787.9" y1="152.9" x2="787.9" y2="126.9" stroke="#7a7a7a" stroke-width="1"/>
-<circle cx="787.9" cy="152.9" r="4" fill="#338ced" stroke="#191919" stroke-width="2"/>
-<circle cx="787.9" cy="126.9" r="9" fill="#efefef" stroke="#191919" stroke-width="2"/><text x="787.9" y="130.9" font-size="11" font-weight="700" fill="#191919" text-anchor="middle">13</text>
+<line x1="771.4" y1="152.9" x2="771.4" y2="126.9" stroke="#7a7a7a" stroke-width="1"/>
+<circle cx="771.4" cy="152.9" r="4" fill="#338ced" stroke="#191919" stroke-width="2"/>
+<circle cx="771.4" cy="126.9" r="9" fill="#efefef" stroke="#191919" stroke-width="2"/><text x="771.4" y="130.9" font-size="11" font-weight="700" fill="#191919" text-anchor="middle">13</text>
 </g>
 <circle cx="44.0" cy="382.0" r="9" fill="#efefef" stroke="#191919" stroke-width="2"/><text x="44.0" y="386.0" font-size="11" font-weight="700" fill="#191919" text-anchor="middle">1</text>
 <text x="62.0" y="386.5" font-size="13" font-weight="400" fill="#9c9c9c" text-anchor="start" style="font-variant-numeric: tabular-nums">28 Nov 16:47</text>
@@ -461,16 +466,16 @@
   <div class="chart-text">
     <h3 id="chart-areas-heading">Work by area</h3>
     <p>The commits of each stage, sorted into areas of the work by rules on their subjects. The gray segment holds the commits that no rule sorts and those of the Xbox One samples.</p>
-    <p class="provenance">Data: the commits up to <code>42f4855</code>, 30 Nov 2026.</p>
+    <p class="provenance">Data: the commits up to <code>48b794d</code>, 30 Nov 2026.</p>
   </div>
   <div class="chart-body">
     <figure>
       <div class="chart-scroll" tabindex="0" role="region"
         aria-label="Work by area, scrolls sideways on narrow screens">
-<svg xmlns="http://www.w3.org/2000/svg" class="chart-light" width="880" height="506" viewBox="0 0 880 506" role="img" aria-label="Stacked bar chart of the commits of each stage by area of the work: Xbox One sample: Simple Triangle: Other 3; Xbox One sample: Simple Texture: Other 2; Title startup: Devices and views 4, Storage 3, Platform services 1, Tooling 5, Documentation 4, Other 1; Title graphics startup: Devices and views 15, Pipeline states 10, Storage 1, Tooling 3, Documentation 5, Other 1; First frame on desktop D3D12: Devices and views 46, Pipeline states 13, GPU interpreter 20, Storage 9, Audio 8, Platform services 5, Tooling 17, Documentation 32, Other 10; Shaders: Documentation 1" font-family="-apple-system, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" class="chart-light" width="880" height="506" viewBox="0 0 880 506" role="img" aria-label="Stacked bar chart of the commits of each stage by area of the work: Xbox One sample: Simple Triangle: Other 3; Xbox One sample: Simple Texture: Other 2; Title startup: Devices and views 4, Storage 3, Platform services 1, Tooling 5, Documentation 4, Other 1; Title graphics startup: Devices and views 15, Pipeline states 10, Storage 1, Tooling 3, Documentation 5, Other 1; First frame on desktop D3D12: Devices and views 46, Pipeline states 13, GPU interpreter 20, Storage 9, Audio 8, Platform services 5, Tooling 17, Documentation 32, Other 10; Shaders and the world (gate 2): Documentation 2" font-family="-apple-system, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif">
 <rect x="0.5" y="0.5" width="879" height="505" rx="10" fill="#ffffff" stroke="#e3e3e3"/>
 <text x="28.0" y="36.0" font-size="16" font-weight="600" fill="#191919" text-anchor="start">Commits by area of the work in each stage</text>
-<text x="28.0" y="58.0" font-size="13" font-weight="400" fill="#666666" text-anchor="start">219 commits up to 42f4855, sorted into areas by the rules of docs/progress.toml.</text>
+<text x="28.0" y="58.0" font-size="13" font-weight="400" fill="#666666" text-anchor="start">220 commits up to 48b794d, sorted into areas by the rules of docs/progress.toml.</text>
 <rect x="28" y="78" width="12" height="12" rx="3" fill="#257de0"/>
 <text x="46.0" y="88.0" font-size="13" font-weight="400" fill="#666666" text-anchor="start">Devices and views</text>
 <rect x="234" y="78" width="12" height="12" rx="3" fill="#f47230"/>
@@ -601,17 +606,17 @@
 <path d="M599.5 392.0 H633.6 A4.0 4.0 0 0 1 637.6 396.0 V408.0 A4.0 4.0 0 0 1 633.6 412.0 H599.5 Z" fill="#8a8a8a"/>
 </g>
 <text x="645.6" y="406.5" font-size="12" font-weight="600" fill="#191919" text-anchor="start" style="font-variant-numeric: tabular-nums">160</text>
-<text x="36.0" y="438.0" font-size="13" font-weight="400" fill="#191919" text-anchor="start">Shaders</text>
+<text x="36.0" y="438.0" font-size="13" font-weight="400" fill="#191919" text-anchor="start">Shaders and the world (gate 2)</text>
 <g>
-<title>Shaders, Documentation: 1 commit</title>
-<path d="M28.0 446.0 H28.0 A3.8 3.8 0 0 1 31.8 449.8 V462.2 A3.8 3.8 0 0 1 28.0 466.0 H28.0 Z" fill="#ec4647"/>
+<title>Shaders and the world (gate 2), Documentation: 2 commits</title>
+<path d="M28.0 446.0 H31.6 A4.0 4.0 0 0 1 35.6 450.0 V462.0 A4.0 4.0 0 0 1 31.6 466.0 H28.0 Z" fill="#ec4647"/>
 </g>
-<text x="39.8" y="460.5" font-size="12" font-weight="600" fill="#191919" text-anchor="start" style="font-variant-numeric: tabular-nums">1</text>
+<text x="43.6" y="460.5" font-size="12" font-weight="600" fill="#191919" text-anchor="start" style="font-variant-numeric: tabular-nums">2</text>
 </svg>
-<svg xmlns="http://www.w3.org/2000/svg" class="chart-dark" width="880" height="506" viewBox="0 0 880 506" role="img" aria-label="Stacked bar chart of the commits of each stage by area of the work: Xbox One sample: Simple Triangle: Other 3; Xbox One sample: Simple Texture: Other 2; Title startup: Devices and views 4, Storage 3, Platform services 1, Tooling 5, Documentation 4, Other 1; Title graphics startup: Devices and views 15, Pipeline states 10, Storage 1, Tooling 3, Documentation 5, Other 1; First frame on desktop D3D12: Devices and views 46, Pipeline states 13, GPU interpreter 20, Storage 9, Audio 8, Platform services 5, Tooling 17, Documentation 32, Other 10; Shaders: Documentation 1" font-family="-apple-system, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" class="chart-dark" width="880" height="506" viewBox="0 0 880 506" role="img" aria-label="Stacked bar chart of the commits of each stage by area of the work: Xbox One sample: Simple Triangle: Other 3; Xbox One sample: Simple Texture: Other 2; Title startup: Devices and views 4, Storage 3, Platform services 1, Tooling 5, Documentation 4, Other 1; Title graphics startup: Devices and views 15, Pipeline states 10, Storage 1, Tooling 3, Documentation 5, Other 1; First frame on desktop D3D12: Devices and views 46, Pipeline states 13, GPU interpreter 20, Storage 9, Audio 8, Platform services 5, Tooling 17, Documentation 32, Other 10; Shaders and the world (gate 2): Documentation 2" font-family="-apple-system, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif">
 <rect x="0.5" y="0.5" width="879" height="505" rx="10" fill="#191919" stroke="#333333"/>
 <text x="28.0" y="36.0" font-size="16" font-weight="600" fill="#efefef" text-anchor="start">Commits by area of the work in each stage</text>
-<text x="28.0" y="58.0" font-size="13" font-weight="400" fill="#9c9c9c" text-anchor="start">219 commits up to 42f4855, sorted into areas by the rules of docs/progress.toml.</text>
+<text x="28.0" y="58.0" font-size="13" font-weight="400" fill="#9c9c9c" text-anchor="start">220 commits up to 48b794d, sorted into areas by the rules of docs/progress.toml.</text>
 <rect x="28" y="78" width="12" height="12" rx="3" fill="#338ced"/>
 <text x="46.0" y="88.0" font-size="13" font-weight="400" fill="#9c9c9c" text-anchor="start">Devices and views</text>
 <rect x="234" y="78" width="12" height="12" rx="3" fill="#e76624"/>
@@ -742,12 +747,12 @@
 <path d="M599.5 392.0 H633.6 A4.0 4.0 0 0 1 637.6 396.0 V408.0 A4.0 4.0 0 0 1 633.6 412.0 H599.5 Z" fill="#7a7a7a"/>
 </g>
 <text x="645.6" y="406.5" font-size="12" font-weight="600" fill="#efefef" text-anchor="start" style="font-variant-numeric: tabular-nums">160</text>
-<text x="36.0" y="438.0" font-size="13" font-weight="400" fill="#efefef" text-anchor="start">Shaders</text>
+<text x="36.0" y="438.0" font-size="13" font-weight="400" fill="#efefef" text-anchor="start">Shaders and the world (gate 2)</text>
 <g>
-<title>Shaders, Documentation: 1 commit</title>
-<path d="M28.0 446.0 H28.0 A3.8 3.8 0 0 1 31.8 449.8 V462.2 A3.8 3.8 0 0 1 28.0 466.0 H28.0 Z" fill="#eb6263"/>
+<title>Shaders and the world (gate 2), Documentation: 2 commits</title>
+<path d="M28.0 446.0 H31.6 A4.0 4.0 0 0 1 35.6 450.0 V462.0 A4.0 4.0 0 0 1 31.6 466.0 H28.0 Z" fill="#eb6263"/>
 </g>
-<text x="39.8" y="460.5" font-size="12" font-weight="600" fill="#efefef" text-anchor="start" style="font-variant-numeric: tabular-nums">1</text>
+<text x="43.6" y="460.5" font-size="12" font-weight="600" fill="#efefef" text-anchor="start" style="font-variant-numeric: tabular-nums">2</text>
 </svg>
       </div>
       <figcaption class="scroll-hint">The chart is wider than the screen. Scroll
@@ -764,7 +769,7 @@
 <tr><td class="short">Title startup</td><td class="num">4</td><td class="num">0</td><td class="num">0</td><td class="num">3</td><td class="num">0</td><td class="num">1</td><td class="num">5</td><td class="num">4</td><td class="num">1</td><td class="num">18</td></tr>
 <tr><td class="short">Title graphics startup</td><td class="num">15</td><td class="num">10</td><td class="num">0</td><td class="num">1</td><td class="num">0</td><td class="num">0</td><td class="num">3</td><td class="num">5</td><td class="num">1</td><td class="num">35</td></tr>
 <tr><td>First frame on desktop D3D12</td><td class="num">46</td><td class="num">13</td><td class="num">20</td><td class="num">9</td><td class="num">8</td><td class="num">5</td><td class="num">17</td><td class="num">32</td><td class="num">10</td><td class="num">160</td></tr>
-<tr><td class="short">Shaders</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">1</td><td class="num">0</td><td class="num">1</td></tr>
+<tr><td>Shaders and the world (gate 2)</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">2</td><td class="num">0</td><td class="num">2</td></tr>
 </tbody>
 </table>
 </div>
@@ -776,7 +781,7 @@
   <div class="chart-text">
     <h3 id="chart-stops-heading">The strict stop</h3>
     <p>A strict run of the title ends at the first call whose effect the layer does not produce yet. The line rises by one each time a commit moves that stop to a later call.</p>
-    <p class="provenance">Data: the commits up to <code>42f4855</code>, 30 Nov 2026.</p>
+    <p class="provenance">Data: the commits up to <code>48b794d</code>, 30 Nov 2026.</p>
   </div>
   <div class="chart-body">
     <figure>
@@ -785,7 +790,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" class="chart-light" width="880" height="364" viewBox="0 0 880 364" role="img" aria-label="Step chart of the 48 changes of the stop of a strict run of the title, from 28 Nov 18:55 to 30 Nov 09:36 UTC. The last stop: DrawIndexedInstanced(30, 1, 67224, 0, 0) after the video, whose shaders have no host version." font-family="-apple-system, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif">
 <rect x="0.5" y="0.5" width="879" height="363" rx="10" fill="#ffffff" stroke="#e3e3e3"/>
 <text x="28.0" y="36.0" font-size="16" font-weight="600" fill="#191919" text-anchor="start">The stop of a strict run of the title</text>
-<text x="28.0" y="58.0" font-size="13" font-weight="400" fill="#666666" text-anchor="start">Each change of the stop that a commit names, numbered in order, up to 42f4855. Times are UTC.</text>
+<text x="28.0" y="58.0" font-size="13" font-weight="400" fill="#666666" text-anchor="start">Each change of the stop that a commit names, numbered in order, up to 48b794d. Times are UTC.</text>
 <line x1="64" y1="312.0" x2="812" y2="312.0" stroke="#c2c2c2" stroke-width="1"/>
 <text x="54.0" y="316.0" font-size="12" font-weight="400" fill="#666666" text-anchor="end" style="font-variant-numeric: tabular-nums">0</text>
 <line x1="64" y1="238.7" x2="812" y2="238.7" stroke="#e7e7e7" stroke-width="1"/>
@@ -794,75 +799,77 @@
 <text x="54.0" y="169.3" font-size="12" font-weight="400" fill="#666666" text-anchor="end" style="font-variant-numeric: tabular-nums">40</text>
 <line x1="64" y1="92.0" x2="812" y2="92.0" stroke="#e7e7e7" stroke-width="1"/>
 <text x="54.0" y="96.0" font-size="12" font-weight="400" fill="#666666" text-anchor="end" style="font-variant-numeric: tabular-nums">60</text>
-<line x1="98.8" y1="312" x2="98.8" y2="317" stroke="#c2c2c2" stroke-width="1"/>
-<text x="98.8" y="332.0" font-size="12" font-weight="400" fill="#666666" text-anchor="middle" style="font-variant-numeric: tabular-nums">18:00</text>
-<text x="98.8" y="348.0" font-size="12" font-weight="400" fill="#666666" text-anchor="middle">28 Nov</text>
-<line x1="203.2" y1="312" x2="203.2" y2="317" stroke="#c2c2c2" stroke-width="1"/>
-<text x="203.2" y="332.0" font-size="12" font-weight="400" fill="#666666" text-anchor="middle" style="font-variant-numeric: tabular-nums">00:00</text>
-<text x="203.2" y="348.0" font-size="12" font-weight="400" fill="#666666" text-anchor="middle">29 Nov</text>
-<line x1="307.5" y1="312" x2="307.5" y2="317" stroke="#c2c2c2" stroke-width="1"/>
-<text x="307.5" y="332.0" font-size="12" font-weight="400" fill="#666666" text-anchor="middle" style="font-variant-numeric: tabular-nums">06:00</text>
-<line x1="411.9" y1="312" x2="411.9" y2="317" stroke="#c2c2c2" stroke-width="1"/>
-<text x="411.9" y="332.0" font-size="12" font-weight="400" fill="#666666" text-anchor="middle" style="font-variant-numeric: tabular-nums">12:00</text>
-<line x1="516.3" y1="312" x2="516.3" y2="317" stroke="#c2c2c2" stroke-width="1"/>
-<text x="516.3" y="332.0" font-size="12" font-weight="400" fill="#666666" text-anchor="middle" style="font-variant-numeric: tabular-nums">18:00</text>
-<line x1="620.7" y1="312" x2="620.7" y2="317" stroke="#c2c2c2" stroke-width="1"/>
-<text x="620.7" y="332.0" font-size="12" font-weight="400" fill="#666666" text-anchor="middle" style="font-variant-numeric: tabular-nums">00:00</text>
-<text x="620.7" y="348.0" font-size="12" font-weight="400" fill="#666666" text-anchor="middle">30 Nov</text>
-<line x1="725.0" y1="312" x2="725.0" y2="317" stroke="#c2c2c2" stroke-width="1"/>
-<text x="725.0" y="332.0" font-size="12" font-weight="400" fill="#666666" text-anchor="middle" style="font-variant-numeric: tabular-nums">06:00</text>
-<path d="M115.0 308.3 H156.6 V304.7 H156.7 V301.0 H156.7 V297.3 H156.8 V293.7 H156.9 V290.0 H156.9 V286.3 H157.0 V282.7 H170.2 V279.0 H170.2 V275.3 H170.3 V271.7 H170.4 V268.0 H170.4 V264.3 H182.9 V260.7 H187.3 V257.0 H190.9 V253.3 H195.9 V249.7 H198.9 V246.0 H204.9 V242.3 H207.4 V238.7 H213.3 V235.0 H215.2 V231.3 H219.4 V227.7 H229.7 V224.0 H232.5 V220.3 H245.7 V216.7 H246.2 V213.0 H247.0 V209.3 H249.5 V205.7 H251.3 V202.0 H259.6 V198.3 H276.2 V194.7 H301.3 V191.0 H308.0 V187.3 H366.1 V183.7 H393.7 V180.0 H395.9 V176.3 H526.0 V172.7 H546.9 V169.0 H561.2 V165.3 H567.6 V161.7 H592.4 V158.0 H594.4 V154.3 H654.9 V150.7 H689.8 V147.0 H729.1 V143.3 H766.5 V139.7 H787.9 V136.0 H811.9" fill="none" stroke="#257de0" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
-<text x="819.9" y="140.0" font-size="12" font-weight="600" fill="#191919" text-anchor="start" style="font-variant-numeric: tabular-nums">48</text>
+<line x1="98.0" y1="312" x2="98.0" y2="317" stroke="#c2c2c2" stroke-width="1"/>
+<text x="98.0" y="332.0" font-size="12" font-weight="400" fill="#666666" text-anchor="middle" style="font-variant-numeric: tabular-nums">18:00</text>
+<text x="98.0" y="348.0" font-size="12" font-weight="400" fill="#666666" text-anchor="middle">28 Nov</text>
+<line x1="200.0" y1="312" x2="200.0" y2="317" stroke="#c2c2c2" stroke-width="1"/>
+<text x="200.0" y="332.0" font-size="12" font-weight="400" fill="#666666" text-anchor="middle" style="font-variant-numeric: tabular-nums">00:00</text>
+<text x="200.0" y="348.0" font-size="12" font-weight="400" fill="#666666" text-anchor="middle">29 Nov</text>
+<line x1="302.0" y1="312" x2="302.0" y2="317" stroke="#c2c2c2" stroke-width="1"/>
+<text x="302.0" y="332.0" font-size="12" font-weight="400" fill="#666666" text-anchor="middle" style="font-variant-numeric: tabular-nums">06:00</text>
+<line x1="404.0" y1="312" x2="404.0" y2="317" stroke="#c2c2c2" stroke-width="1"/>
+<text x="404.0" y="332.0" font-size="12" font-weight="400" fill="#666666" text-anchor="middle" style="font-variant-numeric: tabular-nums">12:00</text>
+<line x1="506.0" y1="312" x2="506.0" y2="317" stroke="#c2c2c2" stroke-width="1"/>
+<text x="506.0" y="332.0" font-size="12" font-weight="400" fill="#666666" text-anchor="middle" style="font-variant-numeric: tabular-nums">18:00</text>
+<line x1="608.0" y1="312" x2="608.0" y2="317" stroke="#c2c2c2" stroke-width="1"/>
+<text x="608.0" y="332.0" font-size="12" font-weight="400" fill="#666666" text-anchor="middle" style="font-variant-numeric: tabular-nums">00:00</text>
+<text x="608.0" y="348.0" font-size="12" font-weight="400" fill="#666666" text-anchor="middle">30 Nov</text>
+<line x1="710.0" y1="312" x2="710.0" y2="317" stroke="#c2c2c2" stroke-width="1"/>
+<text x="710.0" y="332.0" font-size="12" font-weight="400" fill="#666666" text-anchor="middle" style="font-variant-numeric: tabular-nums">06:00</text>
+<line x1="812.0" y1="312" x2="812.0" y2="317" stroke="#c2c2c2" stroke-width="1"/>
+<text x="812.0" y="332.0" font-size="12" font-weight="400" fill="#666666" text-anchor="middle" style="font-variant-numeric: tabular-nums">12:00</text>
+<path d="M113.8 308.3 H154.5 V304.7 H154.6 V301.0 H154.6 V297.3 H154.7 V293.7 H154.8 V290.0 H154.8 V286.3 H154.9 V282.7 H167.8 V279.0 H167.8 V275.3 H167.9 V271.7 H168.0 V268.0 H168.0 V264.3 H180.2 V260.7 H184.5 V257.0 H188.0 V253.3 H192.9 V249.7 H195.8 V246.0 H201.7 V242.3 H204.2 V238.7 H209.9 V235.0 H211.8 V231.3 H215.9 V227.7 H226.0 V224.0 H228.7 V220.3 H241.6 V216.7 H242.1 V213.0 H242.8 V209.3 H245.3 V205.7 H247.0 V202.0 H255.2 V198.3 H271.4 V194.7 H295.9 V191.0 H302.5 V187.3 H359.2 V183.7 H386.3 V180.0 H388.4 V176.3 H515.5 V172.7 H536.0 V169.0 H549.9 V165.3 H556.2 V161.7 H580.4 V158.0 H582.3 V154.3 H641.4 V150.7 H675.6 V147.0 H714.0 V143.3 H750.5 V139.7 H771.4 V136.0 H795.3" fill="none" stroke="#257de0" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="803.3" y="140.0" font-size="12" font-weight="600" fill="#191919" text-anchor="start" style="font-variant-numeric: tabular-nums">48</text>
 <g>
 <title>D3D12XboxCreateDevice, the stop point of title startup, 28 Nov 18:55</title>
-<circle cx="115.0" cy="308.3" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
-<text x="123.0" y="298.3" font-size="12" font-weight="400" fill="#191919" text-anchor="start">1. D3D12XboxCreateDevice</text>
+<circle cx="113.8" cy="308.3" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<text x="121.8" y="298.3" font-size="12" font-weight="400" fill="#191919" text-anchor="start">1. D3D12XboxCreateDevice</text>
 </g>
 <g>
 <title>ExecuteCommandLists2X, the stop point of title graphics startup, 28 Nov 23:35</title>
-<circle cx="195.9" cy="249.7" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
-<text x="203.9" y="239.7" font-size="12" font-weight="400" fill="#191919" text-anchor="start">17. ExecuteCommandLists2X</text>
+<circle cx="192.9" cy="249.7" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<text x="200.9" y="239.7" font-size="12" font-weight="400" fill="#191919" text-anchor="start">17. ExecuteCommandLists2X</text>
 </g>
 <g>
 <title>CreateSamplerX, a sampler that is not measured, 29 Nov 00:06</title>
-<line x1="204.9" y1="242.3" x2="204.9" y2="212.3" stroke="#8a8a8a" stroke-width="1"/>
-<circle cx="204.9" cy="242.3" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
-<text x="212.9" y="216.3" font-size="12" font-weight="400" fill="#191919" text-anchor="start">19. CreateSamplerX, 1 frame</text>
+<line x1="201.7" y1="242.3" x2="201.7" y2="212.3" stroke="#8a8a8a" stroke-width="1"/>
+<circle cx="201.7" cy="242.3" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<text x="209.7" y="216.3" font-size="12" font-weight="400" fill="#191919" text-anchor="start">19. CreateSamplerX, 1 frame</text>
 </g>
 <g>
 <title>The first Dispatch that a queue executes, 29 Nov 09:22</title>
-<circle cx="366.1" cy="183.7" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
-<text x="358.1" y="173.7" font-size="12" font-weight="400" fill="#191919" text-anchor="end">35. first Dispatch, about 240 frames</text>
+<circle cx="359.2" cy="183.7" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<text x="351.2" y="173.7" font-size="12" font-weight="400" fill="#191919" text-anchor="end">35. first Dispatch, about 240 frames</text>
 </g>
 <g>
 <title>CreateShaderResourceView, a cube view, 29 Nov 18:33</title>
-<line x1="526.0" y1="172.7" x2="526.0" y2="142.7" stroke="#8a8a8a" stroke-width="1"/>
-<circle cx="526.0" cy="172.7" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
-<text x="518.0" y="146.7" font-size="12" font-weight="400" fill="#191919" text-anchor="end">38. CreateShaderResourceView, 624 frames</text>
+<line x1="515.5" y1="172.7" x2="515.5" y2="142.7" stroke="#8a8a8a" stroke-width="1"/>
+<circle cx="515.5" cy="172.7" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<text x="507.5" y="146.7" font-size="12" font-weight="400" fill="#191919" text-anchor="end">38. CreateShaderResourceView, 624 frames</text>
 </g>
 <g>
 <title>CreateShaderResourceView, the stencil plane of a texture in format 118, 29 Nov 20:57</title>
-<line x1="567.6" y1="161.7" x2="567.6" y2="115.7" stroke="#8a8a8a" stroke-width="1"/>
-<circle cx="567.6" cy="161.7" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
-<text x="559.6" y="119.7" font-size="12" font-weight="400" fill="#191919" text-anchor="end">41. stencil plane view, about 235 to 320 frames</text>
+<line x1="556.2" y1="161.7" x2="556.2" y2="115.7" stroke="#8a8a8a" stroke-width="1"/>
+<circle cx="556.2" cy="161.7" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<text x="548.2" y="119.7" font-size="12" font-weight="400" fill="#191919" text-anchor="end">41. stencil plane view, about 235 to 320 frames</text>
 </g>
 <g>
 <title>DrawIndexedInstanced into the interface layer&#x27;s target, whose shaders have no host version, 29 Nov 22:29</title>
-<line x1="594.4" y1="154.3" x2="594.4" y2="92.3" stroke="#8a8a8a" stroke-width="1"/>
-<circle cx="594.4" cy="154.3" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
-<text x="586.4" y="96.3" font-size="12" font-weight="400" fill="#191919" text-anchor="end">43. interface draw without host shaders, about 285 to 420 frames</text>
+<line x1="582.3" y1="154.3" x2="582.3" y2="92.3" stroke="#8a8a8a" stroke-width="1"/>
+<circle cx="582.3" cy="154.3" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<text x="574.3" y="96.3" font-size="12" font-weight="400" fill="#191919" text-anchor="end">43. interface draw without host shaders, about 285 to 420 frames</text>
 </g>
 <g>
 <title>DrawIndexedInstanced(30, 1, 67224, 0, 0) after the video, whose shaders have no host version, 30 Nov 09:36</title>
-<line x1="787.9" y1="136.0" x2="787.9" y2="74.0" stroke="#8a8a8a" stroke-width="1"/>
-<circle cx="787.9" cy="136.0" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
-<text x="779.9" y="78.0" font-size="12" font-weight="400" fill="#191919" text-anchor="end">48. draw after the video, about 3,000 to 3,400 frames</text>
+<line x1="771.4" y1="136.0" x2="771.4" y2="74.0" stroke="#8a8a8a" stroke-width="1"/>
+<circle cx="771.4" cy="136.0" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<text x="763.4" y="78.0" font-size="12" font-weight="400" fill="#191919" text-anchor="end">48. draw after the video, about 3,000 to 3,400 frames</text>
 </g>
 </svg>
 <svg xmlns="http://www.w3.org/2000/svg" class="chart-dark" width="880" height="364" viewBox="0 0 880 364" role="img" aria-label="Step chart of the 48 changes of the stop of a strict run of the title, from 28 Nov 18:55 to 30 Nov 09:36 UTC. The last stop: DrawIndexedInstanced(30, 1, 67224, 0, 0) after the video, whose shaders have no host version." font-family="-apple-system, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif">
 <rect x="0.5" y="0.5" width="879" height="363" rx="10" fill="#191919" stroke="#333333"/>
 <text x="28.0" y="36.0" font-size="16" font-weight="600" fill="#efefef" text-anchor="start">The stop of a strict run of the title</text>
-<text x="28.0" y="58.0" font-size="13" font-weight="400" fill="#9c9c9c" text-anchor="start">Each change of the stop that a commit names, numbered in order, up to 42f4855. Times are UTC.</text>
+<text x="28.0" y="58.0" font-size="13" font-weight="400" fill="#9c9c9c" text-anchor="start">Each change of the stop that a commit names, numbered in order, up to 48b794d. Times are UTC.</text>
 <line x1="64" y1="312.0" x2="812" y2="312.0" stroke="#474747" stroke-width="1"/>
 <text x="54.0" y="316.0" font-size="12" font-weight="400" fill="#9c9c9c" text-anchor="end" style="font-variant-numeric: tabular-nums">0</text>
 <line x1="64" y1="238.7" x2="812" y2="238.7" stroke="#303030" stroke-width="1"/>
@@ -871,69 +878,71 @@
 <text x="54.0" y="169.3" font-size="12" font-weight="400" fill="#9c9c9c" text-anchor="end" style="font-variant-numeric: tabular-nums">40</text>
 <line x1="64" y1="92.0" x2="812" y2="92.0" stroke="#303030" stroke-width="1"/>
 <text x="54.0" y="96.0" font-size="12" font-weight="400" fill="#9c9c9c" text-anchor="end" style="font-variant-numeric: tabular-nums">60</text>
-<line x1="98.8" y1="312" x2="98.8" y2="317" stroke="#474747" stroke-width="1"/>
-<text x="98.8" y="332.0" font-size="12" font-weight="400" fill="#9c9c9c" text-anchor="middle" style="font-variant-numeric: tabular-nums">18:00</text>
-<text x="98.8" y="348.0" font-size="12" font-weight="400" fill="#9c9c9c" text-anchor="middle">28 Nov</text>
-<line x1="203.2" y1="312" x2="203.2" y2="317" stroke="#474747" stroke-width="1"/>
-<text x="203.2" y="332.0" font-size="12" font-weight="400" fill="#9c9c9c" text-anchor="middle" style="font-variant-numeric: tabular-nums">00:00</text>
-<text x="203.2" y="348.0" font-size="12" font-weight="400" fill="#9c9c9c" text-anchor="middle">29 Nov</text>
-<line x1="307.5" y1="312" x2="307.5" y2="317" stroke="#474747" stroke-width="1"/>
-<text x="307.5" y="332.0" font-size="12" font-weight="400" fill="#9c9c9c" text-anchor="middle" style="font-variant-numeric: tabular-nums">06:00</text>
-<line x1="411.9" y1="312" x2="411.9" y2="317" stroke="#474747" stroke-width="1"/>
-<text x="411.9" y="332.0" font-size="12" font-weight="400" fill="#9c9c9c" text-anchor="middle" style="font-variant-numeric: tabular-nums">12:00</text>
-<line x1="516.3" y1="312" x2="516.3" y2="317" stroke="#474747" stroke-width="1"/>
-<text x="516.3" y="332.0" font-size="12" font-weight="400" fill="#9c9c9c" text-anchor="middle" style="font-variant-numeric: tabular-nums">18:00</text>
-<line x1="620.7" y1="312" x2="620.7" y2="317" stroke="#474747" stroke-width="1"/>
-<text x="620.7" y="332.0" font-size="12" font-weight="400" fill="#9c9c9c" text-anchor="middle" style="font-variant-numeric: tabular-nums">00:00</text>
-<text x="620.7" y="348.0" font-size="12" font-weight="400" fill="#9c9c9c" text-anchor="middle">30 Nov</text>
-<line x1="725.0" y1="312" x2="725.0" y2="317" stroke="#474747" stroke-width="1"/>
-<text x="725.0" y="332.0" font-size="12" font-weight="400" fill="#9c9c9c" text-anchor="middle" style="font-variant-numeric: tabular-nums">06:00</text>
-<path d="M115.0 308.3 H156.6 V304.7 H156.7 V301.0 H156.7 V297.3 H156.8 V293.7 H156.9 V290.0 H156.9 V286.3 H157.0 V282.7 H170.2 V279.0 H170.2 V275.3 H170.3 V271.7 H170.4 V268.0 H170.4 V264.3 H182.9 V260.7 H187.3 V257.0 H190.9 V253.3 H195.9 V249.7 H198.9 V246.0 H204.9 V242.3 H207.4 V238.7 H213.3 V235.0 H215.2 V231.3 H219.4 V227.7 H229.7 V224.0 H232.5 V220.3 H245.7 V216.7 H246.2 V213.0 H247.0 V209.3 H249.5 V205.7 H251.3 V202.0 H259.6 V198.3 H276.2 V194.7 H301.3 V191.0 H308.0 V187.3 H366.1 V183.7 H393.7 V180.0 H395.9 V176.3 H526.0 V172.7 H546.9 V169.0 H561.2 V165.3 H567.6 V161.7 H592.4 V158.0 H594.4 V154.3 H654.9 V150.7 H689.8 V147.0 H729.1 V143.3 H766.5 V139.7 H787.9 V136.0 H811.9" fill="none" stroke="#338ced" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
-<text x="819.9" y="140.0" font-size="12" font-weight="600" fill="#efefef" text-anchor="start" style="font-variant-numeric: tabular-nums">48</text>
+<line x1="98.0" y1="312" x2="98.0" y2="317" stroke="#474747" stroke-width="1"/>
+<text x="98.0" y="332.0" font-size="12" font-weight="400" fill="#9c9c9c" text-anchor="middle" style="font-variant-numeric: tabular-nums">18:00</text>
+<text x="98.0" y="348.0" font-size="12" font-weight="400" fill="#9c9c9c" text-anchor="middle">28 Nov</text>
+<line x1="200.0" y1="312" x2="200.0" y2="317" stroke="#474747" stroke-width="1"/>
+<text x="200.0" y="332.0" font-size="12" font-weight="400" fill="#9c9c9c" text-anchor="middle" style="font-variant-numeric: tabular-nums">00:00</text>
+<text x="200.0" y="348.0" font-size="12" font-weight="400" fill="#9c9c9c" text-anchor="middle">29 Nov</text>
+<line x1="302.0" y1="312" x2="302.0" y2="317" stroke="#474747" stroke-width="1"/>
+<text x="302.0" y="332.0" font-size="12" font-weight="400" fill="#9c9c9c" text-anchor="middle" style="font-variant-numeric: tabular-nums">06:00</text>
+<line x1="404.0" y1="312" x2="404.0" y2="317" stroke="#474747" stroke-width="1"/>
+<text x="404.0" y="332.0" font-size="12" font-weight="400" fill="#9c9c9c" text-anchor="middle" style="font-variant-numeric: tabular-nums">12:00</text>
+<line x1="506.0" y1="312" x2="506.0" y2="317" stroke="#474747" stroke-width="1"/>
+<text x="506.0" y="332.0" font-size="12" font-weight="400" fill="#9c9c9c" text-anchor="middle" style="font-variant-numeric: tabular-nums">18:00</text>
+<line x1="608.0" y1="312" x2="608.0" y2="317" stroke="#474747" stroke-width="1"/>
+<text x="608.0" y="332.0" font-size="12" font-weight="400" fill="#9c9c9c" text-anchor="middle" style="font-variant-numeric: tabular-nums">00:00</text>
+<text x="608.0" y="348.0" font-size="12" font-weight="400" fill="#9c9c9c" text-anchor="middle">30 Nov</text>
+<line x1="710.0" y1="312" x2="710.0" y2="317" stroke="#474747" stroke-width="1"/>
+<text x="710.0" y="332.0" font-size="12" font-weight="400" fill="#9c9c9c" text-anchor="middle" style="font-variant-numeric: tabular-nums">06:00</text>
+<line x1="812.0" y1="312" x2="812.0" y2="317" stroke="#474747" stroke-width="1"/>
+<text x="812.0" y="332.0" font-size="12" font-weight="400" fill="#9c9c9c" text-anchor="middle" style="font-variant-numeric: tabular-nums">12:00</text>
+<path d="M113.8 308.3 H154.5 V304.7 H154.6 V301.0 H154.6 V297.3 H154.7 V293.7 H154.8 V290.0 H154.8 V286.3 H154.9 V282.7 H167.8 V279.0 H167.8 V275.3 H167.9 V271.7 H168.0 V268.0 H168.0 V264.3 H180.2 V260.7 H184.5 V257.0 H188.0 V253.3 H192.9 V249.7 H195.8 V246.0 H201.7 V242.3 H204.2 V238.7 H209.9 V235.0 H211.8 V231.3 H215.9 V227.7 H226.0 V224.0 H228.7 V220.3 H241.6 V216.7 H242.1 V213.0 H242.8 V209.3 H245.3 V205.7 H247.0 V202.0 H255.2 V198.3 H271.4 V194.7 H295.9 V191.0 H302.5 V187.3 H359.2 V183.7 H386.3 V180.0 H388.4 V176.3 H515.5 V172.7 H536.0 V169.0 H549.9 V165.3 H556.2 V161.7 H580.4 V158.0 H582.3 V154.3 H641.4 V150.7 H675.6 V147.0 H714.0 V143.3 H750.5 V139.7 H771.4 V136.0 H795.3" fill="none" stroke="#338ced" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="803.3" y="140.0" font-size="12" font-weight="600" fill="#efefef" text-anchor="start" style="font-variant-numeric: tabular-nums">48</text>
 <g>
 <title>D3D12XboxCreateDevice, the stop point of title startup, 28 Nov 18:55</title>
-<circle cx="115.0" cy="308.3" r="4" fill="#338ced" stroke="#191919" stroke-width="2"/>
-<text x="123.0" y="298.3" font-size="12" font-weight="400" fill="#efefef" text-anchor="start">1. D3D12XboxCreateDevice</text>
+<circle cx="113.8" cy="308.3" r="4" fill="#338ced" stroke="#191919" stroke-width="2"/>
+<text x="121.8" y="298.3" font-size="12" font-weight="400" fill="#efefef" text-anchor="start">1. D3D12XboxCreateDevice</text>
 </g>
 <g>
 <title>ExecuteCommandLists2X, the stop point of title graphics startup, 28 Nov 23:35</title>
-<circle cx="195.9" cy="249.7" r="4" fill="#338ced" stroke="#191919" stroke-width="2"/>
-<text x="203.9" y="239.7" font-size="12" font-weight="400" fill="#efefef" text-anchor="start">17. ExecuteCommandLists2X</text>
+<circle cx="192.9" cy="249.7" r="4" fill="#338ced" stroke="#191919" stroke-width="2"/>
+<text x="200.9" y="239.7" font-size="12" font-weight="400" fill="#efefef" text-anchor="start">17. ExecuteCommandLists2X</text>
 </g>
 <g>
 <title>CreateSamplerX, a sampler that is not measured, 29 Nov 00:06</title>
-<line x1="204.9" y1="242.3" x2="204.9" y2="212.3" stroke="#7a7a7a" stroke-width="1"/>
-<circle cx="204.9" cy="242.3" r="4" fill="#338ced" stroke="#191919" stroke-width="2"/>
-<text x="212.9" y="216.3" font-size="12" font-weight="400" fill="#efefef" text-anchor="start">19. CreateSamplerX, 1 frame</text>
+<line x1="201.7" y1="242.3" x2="201.7" y2="212.3" stroke="#7a7a7a" stroke-width="1"/>
+<circle cx="201.7" cy="242.3" r="4" fill="#338ced" stroke="#191919" stroke-width="2"/>
+<text x="209.7" y="216.3" font-size="12" font-weight="400" fill="#efefef" text-anchor="start">19. CreateSamplerX, 1 frame</text>
 </g>
 <g>
 <title>The first Dispatch that a queue executes, 29 Nov 09:22</title>
-<circle cx="366.1" cy="183.7" r="4" fill="#338ced" stroke="#191919" stroke-width="2"/>
-<text x="358.1" y="173.7" font-size="12" font-weight="400" fill="#efefef" text-anchor="end">35. first Dispatch, about 240 frames</text>
+<circle cx="359.2" cy="183.7" r="4" fill="#338ced" stroke="#191919" stroke-width="2"/>
+<text x="351.2" y="173.7" font-size="12" font-weight="400" fill="#efefef" text-anchor="end">35. first Dispatch, about 240 frames</text>
 </g>
 <g>
 <title>CreateShaderResourceView, a cube view, 29 Nov 18:33</title>
-<line x1="526.0" y1="172.7" x2="526.0" y2="142.7" stroke="#7a7a7a" stroke-width="1"/>
-<circle cx="526.0" cy="172.7" r="4" fill="#338ced" stroke="#191919" stroke-width="2"/>
-<text x="518.0" y="146.7" font-size="12" font-weight="400" fill="#efefef" text-anchor="end">38. CreateShaderResourceView, 624 frames</text>
+<line x1="515.5" y1="172.7" x2="515.5" y2="142.7" stroke="#7a7a7a" stroke-width="1"/>
+<circle cx="515.5" cy="172.7" r="4" fill="#338ced" stroke="#191919" stroke-width="2"/>
+<text x="507.5" y="146.7" font-size="12" font-weight="400" fill="#efefef" text-anchor="end">38. CreateShaderResourceView, 624 frames</text>
 </g>
 <g>
 <title>CreateShaderResourceView, the stencil plane of a texture in format 118, 29 Nov 20:57</title>
-<line x1="567.6" y1="161.7" x2="567.6" y2="115.7" stroke="#7a7a7a" stroke-width="1"/>
-<circle cx="567.6" cy="161.7" r="4" fill="#338ced" stroke="#191919" stroke-width="2"/>
-<text x="559.6" y="119.7" font-size="12" font-weight="400" fill="#efefef" text-anchor="end">41. stencil plane view, about 235 to 320 frames</text>
+<line x1="556.2" y1="161.7" x2="556.2" y2="115.7" stroke="#7a7a7a" stroke-width="1"/>
+<circle cx="556.2" cy="161.7" r="4" fill="#338ced" stroke="#191919" stroke-width="2"/>
+<text x="548.2" y="119.7" font-size="12" font-weight="400" fill="#efefef" text-anchor="end">41. stencil plane view, about 235 to 320 frames</text>
 </g>
 <g>
 <title>DrawIndexedInstanced into the interface layer&#x27;s target, whose shaders have no host version, 29 Nov 22:29</title>
-<line x1="594.4" y1="154.3" x2="594.4" y2="92.3" stroke="#7a7a7a" stroke-width="1"/>
-<circle cx="594.4" cy="154.3" r="4" fill="#338ced" stroke="#191919" stroke-width="2"/>
-<text x="586.4" y="96.3" font-size="12" font-weight="400" fill="#efefef" text-anchor="end">43. interface draw without host shaders, about 285 to 420 frames</text>
+<line x1="582.3" y1="154.3" x2="582.3" y2="92.3" stroke="#7a7a7a" stroke-width="1"/>
+<circle cx="582.3" cy="154.3" r="4" fill="#338ced" stroke="#191919" stroke-width="2"/>
+<text x="574.3" y="96.3" font-size="12" font-weight="400" fill="#efefef" text-anchor="end">43. interface draw without host shaders, about 285 to 420 frames</text>
 </g>
 <g>
 <title>DrawIndexedInstanced(30, 1, 67224, 0, 0) after the video, whose shaders have no host version, 30 Nov 09:36</title>
-<line x1="787.9" y1="136.0" x2="787.9" y2="74.0" stroke="#7a7a7a" stroke-width="1"/>
-<circle cx="787.9" cy="136.0" r="4" fill="#338ced" stroke="#191919" stroke-width="2"/>
-<text x="779.9" y="78.0" font-size="12" font-weight="400" fill="#efefef" text-anchor="end">48. draw after the video, about 3,000 to 3,400 frames</text>
+<line x1="771.4" y1="136.0" x2="771.4" y2="74.0" stroke="#7a7a7a" stroke-width="1"/>
+<circle cx="771.4" cy="136.0" r="4" fill="#338ced" stroke="#191919" stroke-width="2"/>
+<text x="763.4" y="78.0" font-size="12" font-weight="400" fill="#efefef" text-anchor="end">48. draw after the video, about 3,000 to 3,400 frames</text>
 </g>
 </svg>
       </div>
@@ -1007,7 +1016,7 @@
   <div class="chart-text">
     <h3 id="chart-outcomes-heading">Outcomes of runs</h3>
     <p>The runs of the title that pull requests report, in batches of one kind and one revision. Exit code 5 is the title&#x27;s own end. The time limit is an outcome of its own only for runs whose goal is not the limit.</p>
-    <p class="provenance">Data: the runs and measurements that the project reports, at revision <code>42f4855</code>, 30 Nov 2026.</p>
+    <p class="provenance">Data: the runs and measurements that the project reports, at revision <code>48b794d</code>, 30 Nov 2026.</p>
   </div>
   <div class="chart-body">
     <figure>
@@ -1802,7 +1811,7 @@
   <div class="chart-text">
     <h3 id="chart-frame-times-heading">Frame times</h3>
     <p>The median, 95th and 99th percentile of the frame times of each benchmark run, on a logarithmic axis. The line at 33.3 ms is the frame time of 30 frames per second, the target of gate 4.</p>
-    <p class="provenance">Data: the runs and measurements that the project reports, at revision <code>42f4855</code>, 30 Nov 2026.</p>
+    <p class="provenance">Data: the runs and measurements that the project reports, at revision <code>48b794d</code>, 30 Nov 2026.</p>
   </div>
   <div class="chart-body">
     <figure>
@@ -2451,7 +2460,7 @@
   <div class="chart-text">
     <h3 id="chart-coverage-heading">Coverage of world frames</h3>
     <p>Frames of the world, captured once and replayed without the title. Of the mesh dispatches that reach the CPU path, the share that it executes.</p>
-    <p class="provenance">Data: the runs and measurements that the project reports, at revision <code>42f4855</code>, 30 Nov 2026.</p>
+    <p class="provenance">Data: the runs and measurements that the project reports, at revision <code>48b794d</code>, 30 Nov 2026.</p>
   </div>
   <div class="chart-body">
     <figure>
@@ -2616,7 +2625,7 @@
   <div class="chart-text">
     <h3 id="chart-views-heading">View rules</h3>
     <p>For each family of views, the views that the GDK&#x27;s PC runtime measured, and those for which the layer&#x27;s rule gives the same descriptor words as the runtime.</p>
-    <p class="provenance">Data: the runs and measurements that the project reports, at revision <code>42f4855</code>, 30 Nov 2026.</p>
+    <p class="provenance">Data: the runs and measurements that the project reports, at revision <code>48b794d</code>, 30 Nov 2026.</p>
   </div>
   <div class="chart-body">
     <figure>
@@ -2823,7 +2832,7 @@
   <div class="chart-text">
     <h3 id="chart-gpu-coverage-heading">Coverage of the GPU instructions</h3>
     <p>The layer runs the console GPU&#x27;s instructions on the CPU with an interpreter. For each shader stage of the title, the share of the shaders whose instructions the interpreter all implements.</p>
-    <p class="provenance">Data: the runs and measurements that the project reports, at revision <code>42f4855</code>, 30 Nov 2026.</p>
+    <p class="provenance">Data: the runs and measurements that the project reports, at revision <code>48b794d</code>, 30 Nov 2026.</p>
   </div>
   <div class="chart-body">
     <figure>
@@ -3064,7 +3073,7 @@
   <div class="chart-text">
     <h3 id="chart-gpu-missing-heading">Missing GPU instructions</h3>
     <p>The instructions of the title&#x27;s shader code that the interpreter does not implement yet, by how often they occur.</p>
-    <p class="provenance">Data: the runs and measurements that the project reports, at revision <code>42f4855</code>, 30 Nov 2026.</p>
+    <p class="provenance">Data: the runs and measurements that the project reports, at revision <code>48b794d</code>, 30 Nov 2026.</p>
   </div>
   <div class="chart-body">
     <figure>
@@ -3271,7 +3280,7 @@
   <p>This page is rebuilt from the project's repository each time a change is
   merged into the project's main branch. Changes are verified before they are
   merged. This build: 30 Nov 2026, revision
-  <code>42f4855</code>. Charts from the commit history are drawn up
+  <code>48b794d</code>. Charts from the commit history are drawn up
   to the revision of this build; measurements appear when they are recorded.
   The repository is not public. Times are UTC. The revisions on the page date
   the data of each chart.</p>
