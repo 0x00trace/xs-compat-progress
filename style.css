@@ -436,6 +436,7 @@ h1 {
 
 .gates,
 .stages,
+.changes,
 .group {
   padding: 40px 0;
   border-top: 1px solid var(--rule);
@@ -674,6 +675,44 @@ h1 {
   color: var(--ink);
 }
 
+/* The recent changes: the date and revision beside each sentence. */
+
+.change-list {
+  list-style: none;
+  padding: 0;
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-radius: 12px;
+}
+
+.change {
+  display: grid;
+  grid-template-columns: minmax(0, 300px) minmax(0, 1fr);
+  gap: 4px 48px;
+  padding: 14px 18px;
+}
+
+.change + .change {
+  border-top: 1px solid var(--rule);
+}
+
+.change-when {
+  font-size: 14px;
+  color: var(--ink2);
+  white-space: nowrap;
+}
+
+.change-when code {
+  margin-left: 6px;
+  background: var(--code);
+  padding: 1px 5px;
+  border-radius: 4px;
+}
+
+.change-what {
+  max-width: 80ch;
+}
+
 /* The charts: an explanation beside each chart, and its table below it. */
 
 .group-heading {
@@ -869,6 +908,11 @@ td code {
     grid-template-columns: minmax(0, 1fr);
   }
 
+  .change {
+    grid-template-columns: 11em minmax(0, 1fr);
+    column-gap: 24px;
+  }
+
   .chart-text p {
     max-width: 72ch;
   }
@@ -971,6 +1015,11 @@ td code {
 
   .stage {
     grid-template-columns: 22px minmax(0, 1fr);
+  }
+
+  .change {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 14px 16px;
   }
 
   .stage .marker {
