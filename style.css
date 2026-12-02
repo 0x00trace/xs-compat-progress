@@ -1,50 +1,61 @@
-/* The stylesheet of the progress page that site/build.py writes. The chart
-   surfaces and inks are those of docs/progress.py, so that the inline charts
-   and the page share one set of colors in each mode. */
+/* The stylesheet of the progress page that site/build.py writes.
+
+   The design is that of a test bench's record: a cool graphite plane, white
+   instrument surfaces for the charts, a technical face for headings and
+   figures, and one dark panel, the trace of the strict stop. The markers of
+   the gates and stages stand on rails, the shapes of the chart markers. The
+   chart surfaces and inks are those of THEMES in docs/progress.py, so that
+   the inline charts and the page share one set of colors in each mode. */
 
 :root {
   color-scheme: light dark;
-  --page: #f3f4f6;
+  --plane: #edf0f3;
   --surface: #ffffff;
-  --ink: #191919;
-  --ink2: #5b616b;
-  --rule: #e3e3e3;
-  --rule-strong: #c9ccd1;
-  --accent: #257de0;
-  --accent-ink: #1a5fae;
-  --tint: #eaf2fc;
-  --done: #0aac23;
-  --open: #8a8a8a;
-  --code: #eceef1;
-  --stop: #102a47;
-  --stop-ink: #f3f6fa;
-  --stop-ink2: #b4c4d6;
-  --stop-rule: #26415f;
-  --sans: -apple-system, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif;
-  --mono: ui-monospace, "SF Mono", "Cascadia Mono", "JetBrains Mono", "DejaVu Sans Mono",
-    Menlo, Consolas, monospace;
+  --ink: #161a1f;
+  --ink2: #535c67;
+  --rule: #d8dde3;
+  --rule-strong: #b9c0c8;
+  --signal: #257de0;
+  --link: #1a5fae;
+  --tint: #e3edf9;
+  --done: #0c9a66;
+  --open: #737a83;
+  --code: #e4e8ed;
+  --trace: #0f2742;
+  --trace-ink: #f1f5fa;
+  --trace-ink2: #b3c3d6;
+  --trace-rule: #2a4563;
+  --trace-signal: #5aa3f0;
+  --sans: "Segoe UI Variable Text", "Segoe UI", -apple-system, system-ui, "Noto Sans",
+    Helvetica, Arial, sans-serif;
+  --display: Bahnschrift, "DIN Alternate", "Segoe UI Variable Display", "Segoe UI",
+    -apple-system, system-ui, "Noto Sans", Helvetica, Arial, sans-serif;
+  --mono: "Cascadia Mono", ui-monospace, "SF Mono", Menlo, Consolas, "DejaVu Sans Mono",
+    monospace;
   --width: 1240px;
   --pad: clamp(16px, 4vw, 40px);
+  --aside: 280px;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --page: #101113;
-    --surface: #191919;
-    --ink: #efefef;
-    --ink2: #a3a8af;
-    --rule: #333333;
-    --rule-strong: #474747;
-    --accent: #338ced;
-    --accent-ink: #7db6f5;
-    --tint: #172333;
+    --plane: #121519;
+    --surface: #1a1e23;
+    --ink: #eceff2;
+    --ink2: #a2abb5;
+    --rule: #2b3138;
+    --rule-strong: #4a525b;
+    --signal: #338ced;
+    --link: #82b8f5;
+    --tint: #172638;
     --done: #0aac23;
-    --open: #7a7a7a;
-    --code: #262729;
-    --stop: #13263d;
-    --stop-ink: #eef3f9;
-    --stop-ink2: #a5b7cc;
-    --stop-rule: #24405f;
+    --open: #858c94;
+    --code: #262b32;
+    --trace: #13304f;
+    --trace-ink: #eef3f9;
+    --trace-ink2: #aec0d4;
+    --trace-rule: #2c4a6b;
+    --trace-signal: #6db0f6;
   }
 }
 
@@ -60,10 +71,9 @@ html {
 
 body {
   margin: 0;
-  background: var(--page);
+  background: var(--plane);
   color: var(--ink);
   font: 400 16px/1.55 var(--sans);
-  font-variant-numeric: tabular-nums;
   -webkit-text-size-adjust: 100%;
 }
 
@@ -79,9 +89,17 @@ figure {
   margin: 0;
 }
 
+h1,
+h2,
+h3 {
+  font-family: var(--display);
+  font-weight: 600;
+  text-wrap: balance;
+}
+
 code {
   font-family: var(--mono);
-  font-size: 0.92em;
+  font-size: 0.9em;
 }
 
 a {
@@ -89,9 +107,9 @@ a {
 }
 
 :focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 2px;
-  border-radius: 4px;
+  outline: 2px solid var(--link);
+  outline-offset: 3px;
+  border-radius: 3px;
 }
 
 .skip {
@@ -101,7 +119,7 @@ a {
   padding: 8px 12px;
   background: var(--surface);
   border: 1px solid var(--rule-strong);
-  border-radius: 6px;
+  border-radius: 4px;
   z-index: 10;
 }
 
@@ -115,7 +133,7 @@ a {
   position: sticky;
   top: 0;
   z-index: 5;
-  background: color-mix(in srgb, var(--page) 92%, transparent);
+  background: color-mix(in srgb, var(--plane) 94%, transparent);
   backdrop-filter: blur(8px);
   border-bottom: 1px solid var(--rule);
 }
@@ -127,15 +145,16 @@ a {
   height: 56px;
   display: flex;
   align-items: center;
-  gap: 32px;
+  gap: 28px;
 }
 
 .brand {
   display: flex;
   align-items: center;
   gap: 10px;
-  font-weight: 650;
-  font-size: 15px;
+  font-family: var(--display);
+  font-weight: 600;
+  font-size: 16px;
   white-space: nowrap;
 }
 
@@ -148,9 +167,30 @@ a {
 
 .bar nav ul {
   display: flex;
-  gap: 4px;
+  gap: 2px;
   list-style: none;
   padding: 0;
+}
+
+.bar nav a {
+  display: block;
+  padding: 6px 10px;
+  border-radius: 4px;
+  color: var(--ink2);
+  font-size: 14px;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+/* The list of the bar scrolls sideways, which clips anything outside it, so
+   the focus outline of its links stands inside the link. */
+.bar nav a:focus-visible {
+  outline-offset: -2px;
+}
+
+.bar nav a:hover {
+  color: var(--ink);
+  background: var(--code);
 }
 
 /* The menu of narrow screens: a details element, since the page has no
@@ -168,7 +208,7 @@ a {
   gap: 8px;
   padding: 7px 12px;
   border: 1px solid var(--rule-strong);
-  border-radius: 8px;
+  border-radius: 4px;
   background: var(--surface);
   font-size: 14px;
   font-weight: 600;
@@ -231,8 +271,8 @@ a {
   padding: 6px;
   background: var(--surface);
   border: 1px solid var(--rule-strong);
-  border-radius: 10px;
-  box-shadow: 0 8px 24px rgb(0 0 0 / 14%);
+  border-radius: 6px;
+  box-shadow: 0 10px 28px rgb(10 20 35 / 18%);
 }
 
 .menu nav ul {
@@ -244,21 +284,6 @@ a {
   padding: 10px 12px;
   color: var(--ink);
   font-size: 15px;
-}
-
-.bar nav a {
-  display: block;
-  padding: 6px 10px;
-  border-radius: 6px;
-  color: var(--ink2);
-  font-size: 14px;
-  text-decoration: none;
-  white-space: nowrap;
-}
-
-.bar nav a:hover {
-  color: var(--ink);
-  background: var(--code);
 }
 
 .updated {
@@ -274,120 +299,113 @@ main,
   padding: 0 var(--pad);
 }
 
-.scroll-hint {
-  display: none;
-  margin-top: 8px;
-  color: var(--ink2);
-  font-size: 13px;
-}
-
 /* The status at the top: the project, the goal and the strict stop. */
 
 .hero {
   display: grid;
   grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
-  gap: clamp(28px, 5vw, 64px);
-  padding: clamp(36px, 6vw, 72px) 0 40px;
+  gap: clamp(28px, 5vw, 72px);
+  padding: clamp(36px, 6vw, 80px) 0 56px;
   align-items: start;
 }
 
 h1 {
-  font-size: clamp(2rem, 4.4vw, 3.4rem);
-  line-height: 1.06;
-  font-weight: 700;
-  letter-spacing: -0.028em;
-  max-width: 19ch;
-  text-wrap: balance;
+  font-size: clamp(2.25rem, 4.8vw, 3.75rem);
+  line-height: 1.02;
+  letter-spacing: -0.012em;
+  max-width: 16ch;
 }
 
 .lede {
-  margin-top: 20px;
+  margin-top: 22px;
   max-width: 58ch;
   font-size: 1.125rem;
   color: var(--ink2);
 }
 
 .goal-heading {
-  margin-top: 28px;
-  font-size: 0.95rem;
-  font-weight: 650;
+  margin-top: 32px;
+  font-size: 1rem;
 }
 
 .goal {
-  margin-top: 4px;
-  max-width: 62ch;
-  font-size: 1.05rem;
+  margin-top: 6px;
+  max-width: 60ch;
+  font-size: 1.125rem;
+  line-height: 1.5;
 }
 
 .figures {
-  margin-top: 32px;
+  margin-top: 36px;
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  border-top: 1px solid var(--rule-strong);
+  gap: 0 24px;
 }
 
+/* Each figure shows its value above its name; the name stays first for a
+   screen reader. */
 .figures div {
   display: flex;
-  flex-direction: column;
-  padding: 14px 16px 0 0;
-}
-
-.figures div + div {
-  padding-left: 16px;
-  border-left: 1px solid var(--rule);
+  flex-direction: column-reverse;
+  justify-content: flex-end;
+  padding-top: 12px;
+  border-top: 2px solid var(--ink);
 }
 
 .figures dt {
+  margin-top: 2px;
   color: var(--ink2);
-  font-size: 13px;
+  font-size: 14px;
   line-height: 1.35;
 }
 
 .figures dd {
-  margin-top: auto;
-  padding-top: 6px;
-  font-size: 1.5rem;
-  font-weight: 650;
-  letter-spacing: -0.01em;
+  font-family: var(--display);
+  font-size: 2.25rem;
+  line-height: 1.1;
+  font-weight: 600;
 }
 
+/* The trace of the strict stop: the one dark panel of the page. */
+
 .stop {
-  background: var(--stop);
-  color: var(--stop-ink);
-  border-radius: 14px;
+  position: relative;
+  background: var(--trace);
+  color: var(--trace-ink);
+  border-radius: 6px;
   padding: clamp(22px, 3vw, 32px);
 }
 
 .stop h2 {
-  font-size: 0.95rem;
-  font-weight: 600;
-  color: var(--stop-ink2);
+  font-size: 1rem;
+  color: var(--trace-ink2);
 }
 
 .stop-call {
-  margin-top: 10px;
-  font-size: clamp(1.3rem, 2.3vw, 1.85rem);
-  line-height: 1.2;
+  margin-top: 12px;
+  font-size: clamp(1.25rem, 2.1vw, 1.6rem);
+  line-height: 1.25;
   font-weight: 600;
   overflow-wrap: anywhere;
 }
 
 .stop-call code {
   font-size: 1em;
-  letter-spacing: -0.03em;
+  letter-spacing: -0.02em;
   overflow-wrap: normal;
 }
 
 .stop-detail {
-  margin-top: 6px;
-  font-size: 1.05rem;
+  margin-top: 8px;
+  font-size: 1.0625rem;
+  line-height: 1.5;
 }
 
 .stop-frames,
 .stop-since {
-  margin-top: 12px;
-  color: var(--stop-ink2);
-  font-size: 0.95rem;
+  margin-top: 14px;
+  color: var(--trace-ink2);
+  font-size: 0.9375rem;
 }
 
 .stop-since {
@@ -396,32 +414,57 @@ h1 {
 
 .trail-heading {
   margin-top: 24px;
-  padding-top: 16px;
-  border-top: 1px solid var(--stop-rule);
-  font-size: 0.85rem;
-  font-weight: 600;
-  color: var(--stop-ink2);
+  padding-top: 18px;
+  border-top: 1px solid var(--trace-rule);
+  font-size: 0.9375rem;
+  color: var(--trace-ink2);
 }
 
+/* The stops before it, newest first, on a rail. */
 .trail {
+  position: relative;
   list-style: none;
   padding: 0;
-  margin-top: 8px;
+  margin-top: 10px;
+}
+
+.trail::before {
+  content: "";
+  position: absolute;
+  left: 4px;
+  top: 12px;
+  bottom: 14px;
+  width: 1px;
+  background: var(--trace-rule);
 }
 
 .trail li {
+  position: relative;
   display: grid;
-  grid-template-columns: 2.2em 1fr;
-  gap: 8px;
-  padding: 5px 0;
-  font-size: 0.9rem;
-  line-height: 1.4;
-  color: var(--stop-ink2);
+  grid-template-columns: 2.4em minmax(0, 1fr);
+  gap: 6px;
+  padding: 5px 0 5px 20px;
+  font-size: 0.875rem;
+  line-height: 1.45;
+  color: var(--trace-ink2);
+}
+
+.trail li::before {
+  content: "";
+  position: absolute;
+  left: 1px;
+  top: 11px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--trace);
+  border: 1px solid var(--trace-ink2);
 }
 
 .trail-number {
-  color: var(--stop-ink2);
-  opacity: 0.8;
+  font-family: var(--mono);
+  font-size: 0.8125rem;
+  line-height: 1.75;
 }
 
 .trail-what {
@@ -429,101 +472,111 @@ h1 {
 }
 
 .trail code {
-  color: var(--stop-ink);
+  color: var(--trace-ink);
 }
 
-/* Section heads. */
+/* Sections. */
 
 .gates,
 .stages,
 .changes,
 .group {
-  padding: 40px 0;
-  border-top: 1px solid var(--rule);
+  padding: 56px 0;
+  border-top: 1px solid var(--rule-strong);
 }
 
 .section-head {
   display: grid;
-  grid-template-columns: minmax(0, 300px) minmax(0, 1fr);
-  gap: 16px 48px;
+  grid-template-columns: minmax(0, var(--aside)) minmax(0, 1fr);
+  gap: 12px 48px;
   align-items: baseline;
-  margin-bottom: 24px;
+  margin-bottom: 32px;
 }
 
 .section-head h2,
 .group-heading {
-  font-size: 1.5rem;
-  line-height: 1.2;
-  font-weight: 650;
-  letter-spacing: -0.015em;
+  font-size: clamp(1.6rem, 2.6vw, 2rem);
+  line-height: 1.15;
 }
 
 .section-head p {
   color: var(--ink2);
-  max-width: 72ch;
+  max-width: 68ch;
 }
 
-/* The gates: a sequence of six steps. */
+/* The gates: five steps in order on a rail. */
 
 .gate-track {
   list-style: none;
   padding: 0;
   display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
-  background: var(--surface);
-  border: 1px solid var(--rule);
-  border-radius: 12px;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: 0 28px;
 }
 
 .gate {
   position: relative;
-  padding: 20px 18px 22px;
 }
 
-.gate + .gate {
-  border-left: 1px solid var(--rule);
+/* The rail from each gate to the next, green after a gate that is done. */
+.gate::after {
+  content: "";
+  position: absolute;
+  top: 10px;
+  left: 34px;
+  right: -22px;
+  height: 2px;
+  border-radius: 1px;
+  background: var(--rule-strong);
 }
 
-.gate.is-current {
-  background: var(--tint);
+.gate.is-done::after {
+  background: var(--done);
 }
 
-.gate:first-child {
-  border-radius: 11px 0 0 11px;
+.gate:last-child::after {
+  display: none;
 }
 
 .gate-head {
   display: flex;
-  align-items: center;
-  gap: 8px;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
 }
 
 .gate-number {
-  font-size: 13px;
+  font-size: 14px;
   color: var(--ink2);
 }
 
 .gate h3 {
-  margin-top: 12px;
-  font-size: 1.05rem;
-  font-weight: 650;
+  margin-top: 2px;
+  font-size: 1.25rem;
+  line-height: 1.25;
 }
 
 .gate-state {
-  margin-top: 2px;
+  margin-top: 4px;
   font-size: 14px;
+  font-weight: 600;
   color: var(--ink2);
 }
 
+.gate.is-done .gate-state {
+  color: var(--ink);
+}
+
 .gate.is-current .gate-state {
-  color: var(--accent-ink);
-  font-weight: 600;
+  color: var(--link);
 }
 
 .gate-check {
   margin-top: 10px;
+  max-width: 30ch;
   font-size: 14px;
-  line-height: 1.45;
+  line-height: 1.5;
   color: var(--ink2);
 }
 
@@ -541,6 +594,10 @@ h1 {
 .gate-full strong {
   color: var(--ink);
   font-weight: 600;
+}
+
+.gates .values {
+  margin-top: 28px;
 }
 
 /* The markers of a state, the shapes of the chart markers. */
@@ -562,23 +619,23 @@ h1 {
 }
 
 .ring-current {
-  fill: var(--surface);
-  stroke: var(--accent);
+  fill: var(--plane);
+  stroke: var(--signal);
   stroke-width: 2.5;
 }
 
 .fill-current {
-  fill: var(--accent);
+  fill: var(--signal);
 }
 
 .ring-open {
-  fill: var(--surface);
+  fill: var(--plane);
   stroke: var(--open);
   stroke-width: 2;
 }
 
 .ring-goal {
-  fill: var(--surface);
+  fill: var(--plane);
   stroke: var(--ink);
   stroke-width: 2;
 }
@@ -590,29 +647,55 @@ h1 {
   stroke-linejoin: round;
 }
 
-/* The stages. */
+/* The stages: a rail from the first stage to the end goal. */
 
 .stages-body {
   display: grid;
   grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
-  gap: 32px 48px;
+  gap: 32px 56px;
   align-items: start;
 }
 
 .stage-list {
   list-style: none;
   padding: 0;
-  background: var(--surface);
-  border: 1px solid var(--rule);
-  border-radius: 12px;
 }
 
 .stage {
+  position: relative;
   display: grid;
   grid-template-columns: 22px minmax(0, 1fr) auto;
-  column-gap: 14px;
+  column-gap: 16px;
   align-items: start;
-  padding: 14px 18px;
+  padding: 10px 14px 14px;
+  border-radius: 6px;
+}
+
+.stage::before {
+  content: "";
+  position: absolute;
+  left: 24px;
+  top: 37px;
+  bottom: -9px;
+  width: 2px;
+  border-radius: 1px;
+  background: var(--rule-strong);
+}
+
+.stage.is-done::before {
+  background: var(--done);
+}
+
+.stage:last-child::before {
+  display: none;
+}
+
+.stage.is-current {
+  background: var(--tint);
+}
+
+.stage.is-current .ring-current {
+  fill: var(--tint);
 }
 
 .stage .marker {
@@ -621,78 +704,59 @@ h1 {
 
 .stage-name {
   grid-column: 2;
+  font-weight: 600;
 }
 
 .stage-state {
   grid-column: 3;
   grid-row: 1;
-}
-
-.stage-reach {
-  grid-column: 2;
-}
-
-.stage + .stage {
-  border-top: 1px solid var(--rule);
-}
-
-.stage.is-current {
-  background: var(--tint);
-}
-
-.stage-name {
-  font-weight: 600;
-}
-
-.stage-reach {
-  font-size: 14px;
-  color: var(--ink2);
-}
-
-.stage-state {
   font-size: 14px;
   color: var(--ink2);
   white-space: nowrap;
 }
 
+.stage-reach {
+  grid-column: 2;
+  font-size: 14px;
+  color: var(--ink2);
+}
+
 .stage.is-current .stage-state {
-  color: var(--accent-ink);
+  color: var(--link);
   font-weight: 600;
 }
 
+.position {
+  padding-top: 10px;
+}
+
 .position h3 {
-  font-size: 1.05rem;
-  font-weight: 650;
+  font-size: 1.25rem;
 }
 
 .position p {
-  margin-top: 10px;
-  max-width: 68ch;
+  margin-top: 12px;
+  max-width: 64ch;
   color: var(--ink2);
 }
 
 .position p:first-of-type {
   color: var(--ink);
+  font-size: 1.0625rem;
 }
 
-/* The recent changes: the date and revision beside each sentence. */
+/* The recent changes: a log, the date and revision beside each sentence. */
 
 .change-list {
   list-style: none;
   padding: 0;
-  background: var(--surface);
-  border: 1px solid var(--rule);
-  border-radius: 12px;
 }
 
 .change {
   display: grid;
-  grid-template-columns: minmax(0, 300px) minmax(0, 1fr);
+  grid-template-columns: minmax(0, var(--aside)) minmax(0, 1fr);
   gap: 4px 48px;
-  padding: 14px 18px;
-}
-
-.change + .change {
+  padding: 14px 0;
   border-top: 1px solid var(--rule);
 }
 
@@ -703,46 +767,49 @@ h1 {
 }
 
 .change-when code {
-  margin-left: 6px;
+  margin-left: 8px;
+  color: var(--ink);
   background: var(--code);
-  padding: 1px 5px;
-  border-radius: 4px;
+  padding: 1px 6px;
+  border-radius: 3px;
 }
 
 .change-what {
-  max-width: 80ch;
+  max-width: 76ch;
 }
 
 /* The charts: an explanation beside each chart, and its table below it. */
 
 .group-heading {
-  margin-bottom: 8px;
+  margin-bottom: 4px;
 }
 
 .chart {
   display: grid;
-  grid-template-columns: minmax(0, 300px) minmax(0, 1fr);
+  grid-template-columns: minmax(0, var(--aside)) minmax(0, 1fr);
   gap: 16px 48px;
-  padding: 28px 0;
+  padding: 32px 0;
 }
 
 .chart + .chart {
-  border-top: 1px dashed var(--rule);
+  border-top: 1px solid var(--rule);
 }
 
 .chart-text h3 {
-  font-size: 1.125rem;
-  font-weight: 650;
+  font-size: 1.25rem;
+  line-height: 1.25;
 }
 
 .chart-text p {
-  margin-top: 8px;
+  margin-top: 10px;
   color: var(--ink2);
   font-size: 15px;
 }
 
 .chart-text .provenance {
-  margin-top: 14px;
+  margin-top: 16px;
+  padding-top: 10px;
+  border-top: 1px solid var(--rule);
   font-size: 13px;
 }
 
@@ -776,6 +843,13 @@ h1 {
   }
 }
 
+.scroll-hint {
+  display: none;
+  margin-top: 8px;
+  color: var(--ink2);
+  font-size: 13px;
+}
+
 /* The tables of values. */
 
 .values {
@@ -787,7 +861,7 @@ h1 {
   cursor: pointer;
   display: inline-block;
   padding: 6px 2px;
-  color: var(--accent-ink);
+  color: var(--link);
   font-size: 14px;
   font-weight: 600;
 }
@@ -802,7 +876,7 @@ h1 {
   display: inline-block;
   width: 7px;
   height: 7px;
-  margin-right: 9px;
+  margin-right: 10px;
   border-right: 2px solid currentColor;
   border-bottom: 2px solid currentColor;
   transform: translateY(-2px) rotate(-45deg);
@@ -818,7 +892,7 @@ h1 {
   overflow-x: auto;
   background: var(--surface);
   border: 1px solid var(--rule);
-  border-radius: 10px;
+  border-radius: 6px;
 }
 
 table {
@@ -826,6 +900,7 @@ table {
   width: 100%;
   font-size: 13.5px;
   line-height: 1.4;
+  font-variant-numeric: tabular-nums;
 }
 
 th,
@@ -867,7 +942,7 @@ tbody tr:last-child td {
 td code {
   background: var(--code);
   padding: 1px 5px;
-  border-radius: 4px;
+  border-radius: 3px;
 }
 
 .foot {
@@ -876,8 +951,8 @@ td code {
 }
 
 .foot-inner {
-  padding: 32px 0 48px;
-  border-top: 1px solid var(--rule);
+  padding: 32px 0 56px;
+  border-top: 1px solid var(--rule-strong);
 }
 
 .foot p {
@@ -891,18 +966,6 @@ td code {
 /* Narrower screens. */
 
 @media (max-width: 1180px) {
-  .gate-track {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-
-  .gate:nth-child(4) {
-    border-left: 0;
-  }
-
-  .gate:nth-child(n + 4) {
-    border-top: 1px solid var(--rule);
-  }
-
   .chart,
   .section-head {
     grid-template-columns: minmax(0, 1fr);
@@ -926,20 +989,53 @@ td code {
 
   .figures {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .figures div:nth-child(3) {
-    padding-left: 0;
-    border-left: 0;
-  }
-
-  .figures div:nth-child(n + 3) {
-    margin-top: 12px;
-    border-top: 1px solid var(--rule);
+    gap: 20px 20px;
   }
 
   .updated {
     display: none;
+  }
+
+  /* The gates stand in one column, with the rail going down. */
+  .gate-track {
+    grid-auto-flow: row;
+    gap: 0;
+  }
+
+  .gate {
+    display: grid;
+    grid-template-columns: 22px minmax(0, 1fr);
+    column-gap: 16px;
+    padding-bottom: 24px;
+  }
+
+  .gate::after {
+    top: 30px;
+    bottom: 4px;
+    left: 10px;
+    right: auto;
+    width: 2px;
+    height: auto;
+  }
+
+  .gate-head {
+    grid-row: span 4;
+  }
+
+  .gate-number {
+    display: none;
+  }
+
+  .gate h3 {
+    margin-top: -1px;
+  }
+
+  .gate h3::before {
+    content: attr(data-number) ". ";
+  }
+
+  .gate-check {
+    max-width: 60ch;
   }
 }
 
@@ -962,7 +1058,7 @@ td code {
 
   .brand {
     min-width: 0;
-    font-size: 14px;
+    font-size: 15px;
     gap: 8px;
   }
 
@@ -971,41 +1067,8 @@ td code {
     text-overflow: ellipsis;
   }
 
-  .gate-track {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .gate + .gate {
-    border-left: 0;
-    border-top: 1px solid var(--rule);
-  }
-
-  .gate:first-child {
-    border-radius: 11px 11px 0 0;
-  }
-
-  .gate {
-    display: grid;
-    grid-template-columns: 22px minmax(0, 1fr);
-    column-gap: 12px;
-    padding: 16px;
-  }
-
-  .gate-head {
-    grid-row: span 3;
-    align-items: start;
-  }
-
-  .gate-number {
-    display: none;
-  }
-
-  .gate h3 {
-    margin-top: 0;
-  }
-
-  .gate h3::before {
-    content: attr(data-number) ". ";
+  .figures dd {
+    font-size: 1.875rem;
   }
 
   .chart-scroll svg {
@@ -1015,11 +1078,11 @@ td code {
 
   .stage {
     grid-template-columns: 22px minmax(0, 1fr);
+    padding: 10px 10px 14px;
   }
 
-  .change {
-    grid-template-columns: minmax(0, 1fr);
-    padding: 14px 16px;
+  .stage::before {
+    left: 20px;
   }
 
   .stage .marker {
@@ -1033,6 +1096,10 @@ td code {
 
   .stage-reach {
     margin-top: 4px;
+  }
+
+  .change {
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .scroll-hint {
